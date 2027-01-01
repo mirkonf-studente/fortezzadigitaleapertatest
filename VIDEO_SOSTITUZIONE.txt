@@ -1,0 +1,4 @@
+Verifica su video_1.mp4 (20,033 s):
+Il video è stato ispezionato: è lo zoom Google Earth dal globo fino alle Mura Venete di Bergamo.
+Tuttavia il file binario video_1.mp4 non è montato nel filesystem del sandbox Python, quindi non è possibile ricodificarlo o sostituire volo.mp4 automaticamente nell'archivio.
+Per completare la sostituzione in locale, salva il tuo video_1.mp4 compresso come volo.mp4 (e in bergamo_stage/volo.mp4 se usi anche la cartella stage).

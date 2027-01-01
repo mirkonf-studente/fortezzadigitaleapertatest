@@ -1,11 +1,11 @@
-<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0;url=itinerario.html">
-  <title>Reindirizzamento · Itinerario</title>
-</head>
-<body>
-  <p>Reindirizzamento a <a href="itinerario.html">itinerario.html</a>…</p>
-</body>
-</html>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Itinerario · Bergamo Fortezza Digitale Aperta</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://server.arcgisonline.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter&family=Playfair+Display&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&family=Playfair+Display&display=swap"></noscript>
+
+<style>body{margin:0 auto;max-width:60rem;padding:24px;background:#FAFAFA;color:#171717;font:16px/1.6 Inter,sans-serif}h1,h2{font-family:'Playfair Display',serif}a{color:#9E1B1B}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}details{background:#fff;border:1px solid #ddd;border-radius:14px;padding:0 16px}summary{min-height:56px;padding:14px 0;cursor:pointer}small,dd{color:#525252}dd{margin:0 0 12px}</style><link rel="stylesheet" href="tokens.css"><style>body{font-family:var(--font);background:var(--bg-light);color:var(--text-light)}h1,h2{font-family:var(--font);letter-spacing:-.028em;line-height:1.07}details{border-radius:24px}</style></head><body>
+<a href="index.html">← Torna al viaggio</a><h1>Itinerario delle 16 tappe</h1><p>Elenco in coordinamento con gruppi e docenti.</p><div class="g" id="t"></div><h2>Schede trasversali</h2><div class="g" id="x"></div>
+<script src="data.js"></script><script>
+const esc=v=>String(v).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const card=t=>`<details><summary><b>${esc(t.nome)}</b><br><small>${esc(t.stato)}</small></summary><dl>${SEZIONI.map((n,i)=>`<dt><b>${n}</b></dt><dd>${esc(t.sezioni[i]||'Contenuto in preparazione')}</dd>`).join('')}</dl></details>`;
+document.getElementById('t').innerHTML=TAPPE.map(card).join('');document.getElementById('x').innerHTML=TRASVERSALI.map(card).join('');
+</script></body></html>

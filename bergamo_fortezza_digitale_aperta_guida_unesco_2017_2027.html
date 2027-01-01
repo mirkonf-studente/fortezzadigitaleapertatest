@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bergamo Fortezza Digitale Aperta — Itinerario UNESCO 2017–2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Token cromatici editoriali ispirati a pietra arenaria e verde veneto */
+    :root {
+      --bg-canvas: #f6f4ef;
+      --bg-card: #ffffff;
+      --bg-soft: #efeae0;
+      --border: #e4ddd0;
+      --border-strong: #cfc5b3;
+      --ink: #142126;
+      --ink-muted: #506066;
+      --accent: #0f4c41;
+      --accent-hover: #0a362f;
+      --accent-soft: #e6f2ef;
+      --accent-ink: #0b3c33;
+      --gold: #c9922c;
+      --gold-soft: #fef6e4;
+      --ok-soft: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-ink: #065f46;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-ink: #92400e;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-ink: #9f1239;
+      --shadow-card: 0 1px 2px rgba(20, 33, 38, 0.04), 0 8px 24px -16px rgba(20, 33, 38, 0.14);
+    }
+
+    /* Modalità ad alto contrasto reale per ipovedenti e lettura al sole */
+    html.high-contrast {
+      --bg-canvas: #000000;
+      --bg-card: #0c0c0c;
+      --bg-soft: #1a1a1a;
+      --border: #facc15;
+      --border-strong: #fde047;
+      --ink: #ffffff;
+      --ink-muted: #e5e7eb;
+      --accent: #facc15;
+      --accent-hover: #fde047;
+      --accent-soft: #262105;
+      --accent-ink: #fef08a;
+      --gold: #facc15;
+      --gold-soft: #262105;
+      --ok-soft: #062b1d;
+      --ok-border: #34d399;
+      --ok-ink: #6ee7b7;
+      --warn-soft: #2e2002;
+      --warn-border: #facc15;
+      --warn-ink: #fde047;
+      --danger-soft: #310915;
+      --danger-border: #fb7185;
+      --danger-ink: #fda4af;
+      --shadow-card: none;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .soft-surface {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .muted { color: var(--ink-muted); }
+
+    /* Pulsanti selettori Fase 1 */
+    .opt-btn {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .opt-btn.is-selected {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    html.high-contrast .opt-btn.is-selected {
+      background-color: #facc15;
+      color: #000000;
+      border-color: #facc15;
+      box-shadow: none;
+    }
+    html.high-contrast .opt-btn.is-selected .opt-sub {
+      color: #111827;
+    }
+
+    /* Tab di navigazione */
+    .tab-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+    .tab-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html.high-contrast .tab-btn.is-active {
+      background-color: #facc15;
+      border-color: #facc15;
+      color: #000000;
+    }
+
+    /* Badge accessibilità */
+    .badge-green { background-color: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok-ink); }
+    .badge-yellow { background-color: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--warn-ink); }
+    .badge-red { background-color: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger-ink); }
+    .badge-accent { background-color: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent-ink); }
+
+    /* Pulsante Google Maps */
+    .maps-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .maps-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    html.high-contrast .maps-btn {
+      background-color: #facc15;
+      color: #000000;
+    }
+
+    /* Pill filtro */
+    .filter-pill {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: all 0.15s ease;
+    }
+    .filter-pill.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html.high-contrast .filter-pill.is-active {
+      background-color: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    /* Highlight cella tabella tempi */
+    .table-highlight-cell {
+      background-color: var(--accent-soft);
+      color: var(--accent-ink);
+      font-weight: 800;
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: 0.6rem;
+    }
+    html.high-contrast .table-highlight-cell {
+      background-color: #facc15;
+      color: #000000;
+      outline-color: #ffffff;
+    }
+
+    /* Rail verticale della timeline tappe */
+    .timeline-rail {
+      position: relative;
+    }
+    .timeline-item {
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .timeline-rail::before {
+        content: '';
+        position: absolute;
+        left: 22px;
+        top: 28px;
+        bottom: 28px;
+        width: 2px;
+        background: var(--border-strong);
+      }
+    }
+
+    /* Stampa panorama 360° trascinabile */
+    .pano-viewport {
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .pano-viewport:active { cursor: grabbing; }
+
+    /* Nasconde scrollbar orizzontali su nav mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animazione morbida pannelli */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeSlide 0.22s ease-out; }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      pointer-events: none;
+    }
+
+    /* Focus accessibile */
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* Stampa pulita della giornata configurata */
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .card, .soft-surface { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .timeline-rail::before { display: none !important; }
+      #route-summary-bar { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #94a3b8 !important; }
+      #route-summary-bar * { color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Contenitore principale -->
+  <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Intestazione / Barra strumenti superiore -->
+    <header class="card rounded-3xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Stemma SVG essenziale ispirato alle Mura Venete -->
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#0f4c41,#1a5660);" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3 18h18M4 18V9l4-2 4 2 4-2 4 2v9" stroke="#f6f4ef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 18v-4a2 2 0 114 0v4" stroke="#f3c766" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold tracking-tight truncate">Bergamo Fortezza Digitale Aperta</div>
+          <div id="txt-brand-sub" class="text-xs muted truncate">Anniversario UNESCO 2017–2027 · Guida giornaliera adattiva</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Lingua IT / EN (predisposto per FR/DE/ES futuri) -->
+        <div class="inline-flex rounded-xl p-1 soft-surface" role="group" aria-label="Lingua">
+          <button type="button" data-lang="it" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold min-h-[36px]">IT</button>
+          <button type="button" data-lang="en" class="lang-btn px-3 py-1.5 rounded-lg text-xs font-extrabold min-h-[36px]">EN</button>
+        </div>
+        <!-- Alto contrasto -->
+        <button type="button" id="contrast-btn" class="opt-btn px-3 py-2 rounded-xl text-xs font-bold min-h-[40px]" aria-pressed="false">
+          <span id="txt-contrast-btn">◐ Alto contrasto</span>
+        </button>
+        <!-- Condividi configurazione -->
+        <button type="button" id="share-btn" class="opt-btn px-3 py-2 rounded-xl text-xs font-bold min-h-[40px]">
+          <span id="txt-share-btn">🔗 Condividi</span>
+        </button>
+        <!-- Stampa -->
+        <button type="button" id="print-btn" class="opt-btn px-3 py-2 rounded-xl text-xs font-bold min-h-[40px]">
+          <span id="txt-print-btn">🖨️ Stampa</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero editoriale -->
+    <section class="rounded-3xl p-5 sm:p-7 text-white relative overflow-hidden" style="background:linear-gradient(128deg,#0d382f 0%,#144d43 55%,#18424d 100%);">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase" style="background:rgba(243,199,102,0.18);border:1px solid rgba(243,199,102,0.4);color:#fbe3a7;">
+            <span id="txt-hero-badge">UNESCO 2017–2027 · Opere di difesa veneziane</span>
+          </div>
+          <h1 id="txt-hero-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Un’unica giornata adattata al tuo passo
+          </h1>
+          <p id="txt-hero-desc" class="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+            Scegli punto di partenza, ritmo, accessibilità ed estensione: ordine delle tappe, orari stimati, indicazioni Google Maps, audio-guide con sottotitoli e schede 360° si aggiornano istantaneamente.
+          </p>
+        </div>
+
+        <!-- Preset rapidi -->
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" data-preset="family-sf" class="preset-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition min-h-[44px]" id="txt-preset-family">
+            👨‍👩‍👧‍👦 Famiglia Step-Free
+          </button>
+          <button type="button" data-preset="young-full" class="preset-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition min-h-[44px]" id="txt-preset-young">
+            ⚡ Giovani Full Day
+          </button>
+          <button type="button" data-preset="car-alta" class="preset-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition min-h-[44px]" id="txt-preset-car">
+            🚗 Auto · Solo Città Alta
+          </button>
+          <button type="button" data-preset="senior-calm" class="preset-btn px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white transition min-h-[44px]" id="txt-preset-senior">
+            🌿 Senior · Passo calmo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FASE 1 — Configuratore variabili di visita -->
+    <section class="card rounded-3xl p-4 sm:p-6 space-y-5 no-print" aria-labelledby="txt-phase1-title">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 id="txt-phase1-title" class="text-lg font-extrabold tracking-tight">Fase 1 — Configura il tuo percorso</h2>
+          <p id="txt-phase1-sub" class="text-xs sm:text-sm muted">Le scelte aggiornano subito sequenza tappe, tempi stimati, orari e indicazioni di arrivo.</p>
+        </div>
+        <button type="button" id="reset-progress-btn" class="opt-btn px-3 py-2 rounded-xl text-xs font-bold self-start sm:self-auto min-h-[40px]">
+          <span id="txt-reset-progress">↺ Azzera tappe visitate</span>
+        </button>
+      </div>
+
+      <!-- 1. Punto di partenza (obbligatorio) -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider muted" id="txt-lbl-origin">1. Punto di partenza (obbligatorio)</div>
+          <button type="button" id="gps-locate-btn" class="opt-btn px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 min-h-[38px]">
+            <span id="txt-gps-btn">📍 Rileva GPS e parti dalla tappa più vicina</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <button type="button" data-origin="station" class="opt-btn rounded-2xl p-3.5 text-left space-y-1 min-h-[68px]" aria-pressed="false">
+            <div class="text-sm font-extrabold" id="txt-orig-station">🚆 Stazione (Opzione A)</div>
+            <div class="text-xs muted opt-sub" id="txt-orig-station-sub">Città Bassa · treno o bus · +5–8 min a Porta Nuova</div>
+          </button>
+          <button type="button" data-origin="portanuova" class="opt-btn rounded-2xl p-3.5 text-left space-y-1 min-h-[68px]" aria-pressed="false">
+            <div class="text-sm font-extrabold" id="txt-orig-pn">🏛️ Porta Nuova (Opzione A2)</div>
+            <div class="text-xs muted opt-sub" id="txt-orig-pn-sub">Città Bassa · bus ATB Linea 1 diretto</div>
+          </button>
+          <button type="button" data-origin="fara" class="opt-btn rounded-2xl p-3.5 text-left space-y-1 min-h-[68px]" aria-pressed="false">
+            <div class="text-sm font-extrabold" id="txt-orig-fara">🚗 Parking Fara (Opzione B)</div>
+            <div class="text-xs muted opt-sub" id="txt-orig-fara-sub">Città Alta Est · completo o solo Città Alta</div>
+          </button>
+          <button type="button" data-origin="current" class="opt-btn rounded-2xl p-3.5 text-left space-y-1 min-h-[68px]" aria-pressed="false">
+            <div class="text-sm font-extrabold" id="txt-orig-current">📍 Posizione attuale</div>
+            <div class="text-xs muted opt-sub" id="txt-orig-current-sub">Non passa da Stazione / Porta Nuova</div>
+          </button>
+        </div>
+        <p id="gps-status-note" class="text-xs muted hidden"></p>
+      </div>
+
+      <!-- Riga variabili 2, 3, 4 + Orario di partenza -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 2. Profilo età e passo -->
+        <div class="lg:col-span-5 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider muted" id="txt-lbl-pace">2. Profilo età e passo</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-pace="young" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-pace-young">⚡ Giovani</div>
+              <div class="text-[11px] muted opt-sub">0,85×</div>
+            </button>
+            <button type="button" data-pace="adult" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-pace-adult">🚶 Adulti</div>
+              <div class="text-[11px] muted opt-sub">1,0×</div>
+            </button>
+            <button type="button" data-pace="family" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-pace-family">👨‍👩‍👧 Famiglie</div>
+              <div class="text-[11px] muted opt-sub" id="txt-pace-family-sub">1,35× + soste</div>
+            </button>
+            <button type="button" data-pace="senior" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-pace-senior">🌿 Senior</div>
+              <div class="text-[11px] muted opt-sub" id="txt-pace-senior-sub">1,45× + mezzi</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Accessibilità -->
+        <div class="lg:col-span-3 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider muted" id="txt-lbl-acc">3. Accessibilità</div>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-acc="standard" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-acc-std">🥾 Standard</div>
+              <div class="text-[11px] muted opt-sub" id="txt-acc-std-sub">A piedi + mezzi pubblici</div>
+            </button>
+            <button type="button" data-acc="stepfree" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-acc-sf">♿ Step-Free</div>
+              <div class="text-[11px] muted opt-sub" id="txt-acc-sf-sub">Senza gradini né sconnesso</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Estensione + Orario partenza -->
+        <div class="lg:col-span-4 space-y-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider muted" id="txt-lbl-scope">4. Estensione e orario</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-scope="full" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-scope-full">🗺️ Giornata intera</div>
+              <div class="text-[11px] muted opt-sub" id="txt-scope-full-sub">Alta + Città Bassa</div>
+            </button>
+            <button type="button" data-scope="alta" class="opt-btn rounded-2xl p-3 text-left min-h-[60px]" aria-pressed="false">
+              <div class="text-xs sm:text-sm font-extrabold" id="txt-scope-alta">🏰 Solo Città Alta</div>
+              <div class="text-[11px] muted opt-sub" id="txt-scope-alta-sub">Percorso compatto</div>
+            </button>
+          </div>
+          <div class="soft-surface rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <label for="start-time-input" class="text-xs font-bold" id="txt-start-time-lbl">🕐 Ora di partenza</label>
+            <input type="time" id="start-time-input" value="09:30" class="rounded-xl px-2.5 py-1.5 text-sm font-bold border" style="background:var(--bg-card);border-color:var(--border-strong);color:var(--ink);">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI riepilogo tempi -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Riepilogo tempi">
+      <div class="card rounded-2xl p-4 space-y-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider muted" id="txt-kpi-walk-lbl">Cammino stimato</div>
+        <div id="kpi-walk-val" class="text-lg sm:text-2xl font-extrabold tabular-nums">—</div>
+        <div id="kpi-walk-sub" class="text-[11px] muted">—</div>
+      </div>
+      <div class="card rounded-2xl p-4 space-y-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider muted" id="txt-kpi-total-lbl">Durata giornata</div>
+        <div id="kpi-total-val" class="text-lg sm:text-2xl font-extrabold tabular-nums">—</div>
+        <div id="kpi-total-sub" class="text-[11px] muted">—</div>
+      </div>
+      <div class="card rounded-2xl p-4 space-y-1">
+        <div class="text-[11px] font-bold uppercase tracking-wider muted" id="txt-kpi-clock-lbl">Fascia oraria</div>
+        <div id="kpi-clock-val" class="text-lg sm:text-2xl font-extrabold tabular-nums">—</div>
+        <div id="kpi-clock-sub" class="text-[11px] muted">—</div>
+      </div>
+      <div class="card rounded-2xl p-4 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider muted" id="txt-kpi-prog-lbl">Progresso tappe</div>
+          <div id="kpi-prog-val" class="text-sm font-extrabold tabular-nums">0/0</div>
+        </div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--bg-soft);">
+          <div id="kpi-prog-bar" class="h-full rounded-full transition-all duration-300" style="width:0%;background:var(--accent);"></div>
+        </div>
+        <div id="kpi-prog-sub" class="text-[11px] muted">—</div>
+      </div>
+    </section>
+
+    <!-- Avviso serale dinamico -->
+    <div id="evening-warning" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-semibold badge-yellow flex items-start gap-2.5">
+      <span class="shrink-0">⚠️</span>
+      <span id="evening-warning-text"></span>
+    </div>
+
+    <!-- Navigazione tab -->
+    <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1 no-print" aria-label="Sezioni">
+      <button type="button" data-tab="itinerary" class="tab-btn is-active px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap min-h-[44px]" id="txt-tab-itinerary">🧭 Itinerario</button>
+      <button type="button" data-tab="logistics" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap min-h-[44px]" id="txt-tab-logistics">🍽️ Soste & Uscite rapide</button>
+      <button type="button" data-tab="checklist" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap min-h-[44px]" id="txt-tab-checklist">✅ Verifica sul campo</button>
+      <button type="button" data-tab="table" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap min-h-[44px]" id="txt-tab-table">📊 Tabella tempi</button>
+      <button type="button" data-tab="atlas" class="tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold whitespace-nowrap min-h-[44px]" id="txt-tab-atlas">🏛️ Atlante UNESCO</button>
+    </nav>
+
+    <!-- TAB 1: ITINERARIO (SENZA MAPPA — sequenza lineare chiara e veloce) -->
+    <section id="tab-itinerary" class="tab-panel space-y-4 fade-in">
+      <!-- Sintesi percorso attivo -->
+      <div id="route-summary-bar" class="rounded-3xl p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3.5" style="background:linear-gradient(125deg,#0d382f,#163f49);">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="route-variant-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide" style="background:rgba(243,199,102,0.22);color:#fbe3a7;">A</span>
+            <div id="route-summary-title" class="text-sm sm:text-base font-extrabold"></div>
+          </div>
+          <div id="route-summary-sub" class="text-xs text-emerald-100/90 leading-relaxed"></div>
+        </div>
+        <a id="start-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold bg-white text-emerald-950 hover:bg-emerald-50 transition min-h-[44px] no-print">
+          <span id="txt-first-stop-maps">🧭 Portami alla 1ª tappa</span>
+        </a>
+      </div>
+
+      <!-- Pannello dedicato schede 360° sostitutive in modalità Step-Free -->
+      <div id="stepfree-360-panel" class="hidden card rounded-3xl p-4 sm:p-5 space-y-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider badge-red px-2.5 py-1 rounded-full" id="txt-sf360-badge">
+            ♿ Contenuti digitali sostitutivi
+          </div>
+          <h3 id="txt-sf360-title" class="text-base font-extrabold">Tappe escluse dal percorso Step-Free — esplora in 360°</h3>
+          <p id="txt-sf360-desc" class="text-xs muted">Evitate per gradini, ciottolato sconnesso o pendenza ripida: apri le anteprime panoramiche con audio e sottotitoli.</p>
+        </div>
+        <div id="stepfree-360-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Barra filtri e ricerca -->
+      <div class="card rounded-2xl p-3.5 sm:p-4 space-y-3 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm muted" aria-hidden="true">🔎</span>
+            <input id="search-input" type="search" placeholder="Cerca tappa, porta, baluardo..." class="w-full pl-9 pr-3 py-2.5 rounded-xl text-sm border min-h-[44px]" style="background:var(--bg-soft);border-color:var(--border);color:var(--ink);">
+          </div>
+          <div class="flex flex-wrap gap-1.5 items-center">
+            <button type="button" data-zone="all" class="filter-pill is-active px-3 py-1.5 rounded-xl text-xs font-bold min-h-[38px]" id="txt-zone-all">Tutte le zone</button>
+            <button type="button" data-zone="bassa" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold min-h-[38px]" id="txt-zone-bassa">Città Bassa</button>
+            <button type="button" data-zone="alta" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold min-h-[38px]" id="txt-zone-alta">Città Alta</button>
+            <button type="button" data-zone="vigilio" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-bold min-h-[38px]" id="txt-zone-vig">San Vigilio</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color:var(--border);">
+          <div class="flex flex-wrap gap-1.5 items-center text-[11px] font-bold">
+            <button type="button" data-accfilter="all" class="acc-pill filter-pill is-active px-2.5 py-1 rounded-lg min-h-[32px]" id="txt-accf-all">Tutti</button>
+            <button type="button" data-accfilter="green" class="acc-pill filter-pill px-2.5 py-1 rounded-lg min-h-[32px]">🟢 <span id="txt-leg-green">Step-free</span></button>
+            <button type="button" data-accfilter="yellow" class="acc-pill filter-pill px-2.5 py-1 rounded-lg min-h-[32px]">🟡 <span id="txt-leg-yellow">Attenzione</span></button>
+            <button type="button" data-accfilter="red" class="acc-pill filter-pill px-2.5 py-1 rounded-lg min-h-[32px]">🔴 <span id="txt-leg-red">Non step-free / 360°</span></button>
+          </div>
+          <div class="text-[11px] muted font-medium" id="txt-maps-note">
+            📍 Google Maps parte sempre dalla tua posizione attuale
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista sequenziale tappe (timeline verticale) -->
+      <div id="stops-list" class="timeline-rail space-y-3.5"></div>
+      <div id="stops-empty" class="hidden card rounded-2xl p-8 text-center space-y-2">
+        <div class="text-2xl">🔍</div>
+        <div class="text-sm font-bold" id="txt-empty-title">Nessuna tappa corrisponde ai filtri</div>
+        <button type="button" id="clear-filters-btn" class="opt-btn px-4 py-2 rounded-xl text-xs font-bold min-h-[40px]" id-label="reset">
+          <span id="txt-clear-filters">Mostra tutte le tappe</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 2: SOSTE & USCITE RAPIDE -->
+    <section id="tab-logistics" class="tab-panel hidden space-y-4 fade-in">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold" id="txt-log-food-title">🍝 Soste gastronomiche e pause</h3>
+          <ul id="log-food-list" class="space-y-2.5 text-sm leading-relaxed"></ul>
+        </div>
+        <div class="card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold" id="txt-log-gear-title">🎒 Equipaggiamento e comfort</h3>
+          <ul id="log-gear-list" class="space-y-2.5 text-sm leading-relaxed"></ul>
+        </div>
+        <div class="card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold" id="txt-log-check-title">⚠️ Verifiche obbligatorie prima di partire</h3>
+          <ul id="log-check-list" class="space-y-2.5 text-sm leading-relaxed"></ul>
+        </div>
+        <div class="card rounded-3xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold" id="txt-log-exit-title">🚪 Punti di uscita rapida</h3>
+          <ul id="log-exit-list" class="space-y-2.5 text-sm leading-relaxed"></ul>
+        </div>
+      </div>
+
+      <!-- Link utili verificati -->
+      <div class="card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <h3 class="text-sm sm:text-base font-extrabold" id="txt-log-links-title">🔗 Portali ufficiali da collegare prima della pubblicazione</h3>
+          <p class="text-xs muted" id="txt-log-links-sub">Evitare orari e tariffe fisse nei testi statici: rimandare sempre alle pagine aggiornate di ATB, Parking Fara, Orto Botanico e Museo delle Storie.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <a href="https://www.atb.bergamo.it" target="_blank" rel="noopener noreferrer" class="opt-btn px-3 py-2 rounded-xl min-h-[40px] inline-flex items-center">ATB Bergamo ↗</a>
+          <a href="https://www.visitbergamo.net" target="_blank" rel="noopener noreferrer" class="opt-btn px-3 py-2 rounded-xl min-h-[40px] inline-flex items-center">VisitBergamo ↗</a>
+          <a href="https://www.museodellestorie.bergamo.it" target="_blank" rel="noopener noreferrer" class="opt-btn px-3 py-2 rounded-xl min-h-[40px] inline-flex items-center">Museo delle Storie ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST VERIFICA SUL CAMPO -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-4 fade-in">
+      <div class="card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <h3 class="text-base sm:text-lg font-extrabold" id="txt-cl-title">Verifica completezza e aspetti da confermare</h3>
+            <p class="text-xs muted" id="txt-cl-sub">Spunta gli elementi già validati sul campo prima della pubblicazione definitiva del sito e dei QR code.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="cl-progress-badge" class="badge-accent px-3 py-1.5 rounded-full text-xs font-extrabold tabular-nums">0/0</span>
+            <button type="button" id="cl-reset-btn" class="opt-btn px-3 py-1.5 rounded-xl text-xs font-bold min-h-[38px]" id-label="reset-cl">
+              <span id="txt-cl-reset">↺ Azzera</span>
+            </button>
+          </div>
+        </div>
+        <div id="checklist-container" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TABELLA TEMPI UFFICIALE -->
+    <section id="tab-table" class="tab-panel hidden space-y-4 fade-in">
+      <div class="card rounded-3xl p-5 space-y-3">
+        <div class="space-y-1">
+          <h3 class="text-base sm:text-lg font-extrabold" id="txt-tbl-title">Tempi stimati per l’intera giornata (in base a età e passo)</h3>
+          <p class="text-xs muted" id="txt-tbl-sub">Include cammino ricalcolato sul passo selezionato, bus/funicolari con attese e pause/visite/pranzo (~2–2,5 h svelto, ~2,5–3,5 h standard, ~3–4 h famiglie e senior). La cella evidenziata corrisponde alla tua selezione attuale.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[680px]">
+            <thead>
+              <tr class="text-left border-b" style="border-color:var(--border-strong);">
+                <th class="p-3 font-extrabold" id="txt-th-profile">Profilo utente</th>
+                <th class="p-3 font-extrabold" id="txt-th-station">Opzione A: da Stazione</th>
+                <th class="p-3 font-extrabold" id="txt-th-pn">Opzione A2: da Porta Nuova</th>
+                <th class="p-3 font-extrabold" id="txt-th-fara-full">Opzione B: da Parking Fara (completo)</th>
+                <th class="p-3 font-extrabold" id="txt-th-fara-alta">Opzione B2: da Parking Fara (solo Città Alta)</th>
+              </tr>
+            </thead>
+            <tbody id="times-matrix-body"></tbody>
+          </table>
+        </div>
+        <div class="soft-surface rounded-2xl p-3.5 text-xs leading-relaxed" id="txt-tbl-sf-note">
+          ♿ <strong>Profilo Step-Free:</strong> tempo totale giornata stimato <strong>~3,3–4,7 h</strong> (41–57 min su ruote/in piano, 35–45 min di mezzi/attese, 2–3 h di soste e visite esterne).
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ATLANTE UNESCO & PUNTI DA INTEGRARE -->
+    <section id="tab-atlas" class="tab-panel hidden space-y-4 fade-in">
+      <div class="card rounded-3xl p-5 space-y-2">
+        <h3 class="text-base sm:text-lg font-extrabold" id="txt-atlas-title">Atlante difensivo UNESCO — Completezza e punti bonus</h3>
+        <p class="text-xs sm:text-sm muted" id="txt-atlas-sub">Elenco strutturato degli elementi della mappa UNESCO e della bozza progettuale da allineare nella nomenclatura ufficiale e nelle schede di approfondimento.</p>
+      </div>
+      <div id="atlas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-3 pb-6 text-center text-xs muted space-y-1 no-print">
+      <div id="txt-footer-1">Bergamo Fortezza Digitale Aperta · Progetto Anniversario UNESCO 2017–2027</div>
+      <div id="txt-footer-2">Testi neutri e operativi predisposti per integrazione storica e validazione finale.</div>
+    </footer>
+  </div>
+
+  <!-- MODAL QR / AUDIO / 360° -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-sm no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="card rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-code-badge" class="badge-accent px-2.5 py-0.5 rounded-full text-xs font-extrabold">QR</span>
+            <span id="modal-acc-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold"></span>
+          </div>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold leading-tight"></h3>
+          <div id="modal-zone" class="text-xs muted"></div>
+        </div>
+        <button type="button" id="modal-close-btn" class="opt-btn w-10 h-10 rounded-xl flex items-center justify-center font-extrabold shrink-0" aria-label="Chiudi">✕</button>
+      </div>
+
+      <!-- Griglia contenuti modal: QR + Audio + 360° -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+        <!-- Codice QR SVG deterministico -->
+        <div class="sm:col-span-5 soft-surface rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 text-center">
+          <div id="modal-qr-svg" class="bg-white p-2.5 rounded-xl border border-stone-200 w-36 h-36 flex items-center justify-center"></div>
+          <div id="modal-qr-url" class="text-[10px] muted break-all font-mono"></div>
+          <button type="button" id="modal-copy-qr" class="opt-btn px-3 py-1.5 rounded-xl text-xs font-bold w-full min-h-[38px]">
+            <span id="txt-modal-copy">📋 Copia link QR</span>
+          </button>
+        </div>
+
+        <!-- Audio-guida con sottotitoli -->
+        <div class="sm:col-span-7 soft-surface rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider muted" id="txt-modal-audio-lbl">🎧 Audio-guida & sottotitoli</div>
+              <div class="flex gap-1" role="group" aria-label="Velocità audio">
+                <button type="button" data-rate="0.85" class="rate-btn opt-btn px-2 py-1 rounded-lg text-[11px] font-bold">0.85×</button>
+                <button type="button" data-rate="1" class="rate-btn opt-btn is-selected px-2 py-1 rounded-lg text-[11px] font-bold">1×</button>
+                <button type="button" data-rate="1.25" class="rate-btn opt-btn px-2 py-1 rounded-lg text-[11px] font-bold">1.25×</button>
+              </div>
+            </div>
+            <p id="modal-subtitle-box" class="rounded-xl p-3 text-sm leading-relaxed border" style="background:var(--bg-card);border-color:var(--border);color:var(--ink);"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="audio-play-btn" class="maps-btn px-3.5 py-2 rounded-xl text-xs font-extrabold min-h-[40px]">
+              <span id="txt-audio-play">▶ Ascolta</span>
+            </button>
+            <button type="button" id="audio-stop-btn" class="opt-btn px-3.5 py-2 rounded-xl text-xs font-bold min-h-[40px]">
+              <span id="txt-audio-stop">■ Stop</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anteprima panoramica 360° interattiva -->
+      <div class="soft-surface rounded-2xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold uppercase tracking-wider muted" id="txt-modal-pano-lbl">🔄 Anteprima panoramica 360° (trascina)</div>
+          <button type="button" id="pano-reset-btn" class="text-xs font-bold underline" style="color:var(--accent-ink);">Reset</button>
+        </div>
+        <div id="pano-viewport" class="pano-viewport rounded-xl border h-32 sm:h-40 relative" style="border-color:var(--border-strong);">
+          <div id="pano-strip" class="h-full flex items-stretch transition-none" style="width:200%;transform:translateX(0px);"></div>
+          <div id="modal-pano-caption" class="absolute bottom-2 left-2 right-2 bg-black/60 text-white text-[11px] px-2.5 py-1 rounded-lg pointer-events-none truncate"></div>
+        </div>
+      </div>
+
+      <!-- Azioni rapide modal -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="maps-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 min-h-[44px]">
+          <span id="txt-modal-maps">🧭 Portami qui (Google Maps)</span>
+        </a>
+        <button type="button" id="modal-toggle-done-btn" class="opt-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold min-h-[44px]"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification (sostituisce alert()) -->
+  <div id="toast" class="is-hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white shadow-xl max-w-[92vw] text-center" style="background:#0f2e28;" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'bergamo_fda_state_v3';
+      const QR_BASE_URL = 'https://bergamo-fortezza.unesco.example/qr/';
+
+      // Moltiplicatori passo e pause medie (in minuti) per planner orario
+      const PACE_CONFIG = {
+        young:  { mult: 0.85, lunchMin: 45, stopMin: 5,  breakLabel: '2–2,5 h', breakLabelEn: '2–2.5 h' },
+        adult:  { mult: 1.00, lunchMin: 60, stopMin: 7,  breakLabel: '2,5–3,5 h', breakLabelEn: '2.5–3.5 h' },
+        family: { mult: 1.35, lunchMin: 75, stopMin: 10, breakLabel: '3–4 h', breakLabelEn: '3–4 h' },
+        senior: { mult: 1.45, lunchMin: 75, stopMin: 12, breakLabel: '3–4 h', breakLabelEn: '3–4 h' }
+      };
+
+      // Tabella ufficiale tempi stimati per l'intera giornata (fedele alla specifica iniziale)
+      const TIME_MATRIX = {
+        young: {
+          station:    { walk: '80–115 min', total: '3,8–5,2 h' },
+          portanuova: { walk: '70–100 min', total: '3,6–4,9 h' },
+          fara_full:  { walk: '75–105 min', total: '3,7–5,0 h' },
+          fara_alta:  { walk: '55–75 min',  total: '3,2–4,4 h' }
+        },
+        adult: {
+          station:    { walk: '95–135 min', total: '4,5–6,3 h' },
+          portanuova: { walk: '85–115 min', total: '4,3–6,0 h' },
+          fara_full:  { walk: '90–125 min', total: '4,4–6,2 h' },
+          fara_alta:  { walk: '60–85 min',  total: '3,8–5,4 h' }
+        },
+        family: {
+          station:    { walk: '125–180 min', total: '5,5–7,6 h' },
+          portanuova: { walk: '115–160 min', total: '5,3–7,2 h' },
+          fara_full:  { walk: '120–165 min', total: '5,4–7,3 h' },
+          fara_alta:  { walk: '85–115 min',  total: '4,8–6,4 h' }
+        },
+        senior: {
+          station:    { walk: '135–195 min', total: '5,7–7,8 h' },
+          portanuova: { walk: '120–170 min', total: '5,4–7,4 h' },
+          fara_full:  { walk: '130–180 min', total: '5,6–7,6 h' },
+          fara_alta:  { walk: '90–125 min',  total: '4,8–6,6 h' }
+        }
+      };
+
+      // Catalogo completo tappe (coordinate reali usate solo per calcolo GPS tappa più vicina)
+      const STOPS_DB = {
+        A1_ST: {
+          code: 'A1', zone: 'bassa', acc: 'green', has360: false,
+          lat: 45.6904, lng: 9.6754, mapsQuery: 'Stazione di Bergamo, Piazza Guglielmo Marconi, Bergamo',
+          panoTheme: 'urban',
+          it: { title: 'Stazione di Bergamo (partenza)', zoneLbl: 'Città Bassa', note: 'Nodo trasporti, bar e servizi. Stazione → Porta Nuova opzionale: 5–8 min a piedi in piano. Prendere bus ATB Linea 1 verso Colle Aperto (~15–20 min).', tags: ['Treno / Bus', 'Bar', 'Servizi'] },
+          en: { title: 'Bergamo Railway Station (start)', zoneLbl: 'Lower Town', note: 'Transport hub with cafés and restrooms. Optional flat walk to Porta Nuova: 5–8 min. Take ATB Bus Line 1 to Colle Aperto (~15–20 min).', tags: ['Train / Bus', 'Café', 'Services'] }
+        },
+        A1_PN: {
+          code: 'A1', zone: 'bassa', acc: 'green', has360: false,
+          lat: 45.6946, lng: 9.6699, mapsQuery: 'Porta Nuova, Largo Porta Nuova, Bergamo',
+          panoTheme: 'urban',
+          it: { title: 'Porta Nuova (partenza)', zoneLbl: 'Città Bassa', note: 'Snodo centrale di Città Bassa con fermata bus ATB Linea 1 verso Largo Colle Aperto (~15–20 min).', tags: ['Bus ATB 1', 'Bar', 'Pianeggiante'] },
+          en: { title: 'Porta Nuova (start)', zoneLbl: 'Lower Town', note: 'Central Lower Town hub with direct ATB Bus Line 1 stop to Largo Colle Aperto (~15–20 min).', tags: ['ATB Bus 1', 'Café', 'Flat'] }
+        },
+        FARA: {
+          code: 'B0', zone: 'alta', acc: 'yellow', has360: false,
+          lat: 45.7049, lng: 9.6693, mapsQuery: 'Parking Fara, Via della Fara, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Parcheggio Parking Fara (partenza)', zoneLbl: 'Città Alta – Est', note: 'Consigliato a chi arriva in auto. Consente sia l’anello completo con Città Bassa sia la variante compatta solo in Città Alta. Verificare in loco il percorso con ascensore verso l’esterno.', tags: ['Parcheggio', 'Ascensore*', 'Snodo'] },
+          en: { title: 'Parking Fara Car Park (start)', zoneLbl: 'Upper Town – East', note: 'Recommended if arriving by car. Allows either the full loop or the Upper Town-only route. Verify the elevator exit route on site.', tags: ['Parking', 'Lift*', 'Hub'] }
+        },
+        A2: {
+          code: 'A2', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7049, lng: 9.6562, mapsQuery: 'Largo Colle Aperto, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Largo Colle Aperto', zoneLbl: 'Città Alta – Ovest', note: 'Snodo principale per Funicolare di San Vigilio, fermata bus ATB Linea 1 e servizi. Verificare presso ATB l’accessibilità attuale delle funicolari con carrozzina.', tags: ['Bus ATB 1', 'Funicolare', 'Servizi'] },
+          en: { title: 'Largo Colle Aperto', zoneLbl: 'Upper Town – West', note: 'Main hub for the San Vigilio Funicular, ATB Bus Line 1 stop, and services. Check current wheelchair accessibility for both funiculars with ATB.', tags: ['ATB Bus 1', 'Funicular', 'Services'] }
+        },
+        A3: {
+          code: 'A3', zone: 'vigilio', acc: 'yellow', has360: true,
+          lat: 45.7095, lng: 9.6476, mapsQuery: 'Castello di San Vigilio, Bergamo',
+          panoTheme: 'vigilio',
+          it: { title: 'Forte / Castello di San Vigilio', zoneLbl: 'Colle San Vigilio', note: 'Punto panoramico più alto. Si raggiunge con la Funicolare di San Vigilio (~10–15 min incl. attesa). Verificare orari di accesso e servizio funicolare.', tags: ['Panorama', 'Funicolare', 'Orari'] },
+          en: { title: 'San Vigilio Castle / Fort', zoneLbl: 'San Vigilio Hill', note: 'Highest panoramic viewpoint. Reached via the San Vigilio Funicular (~10–15 min incl. wait). Verify access hours and funicular service.', tags: ['Viewpoint', 'Funicular', 'Hours'] }
+        },
+        A4: {
+          code: 'A4', zone: 'alta', acc: 'red', has360: true,
+          lat: 45.7082, lng: 9.6525, mapsQuery: 'Porta del Soccorso, Bergamo',
+          panoTheme: 'soccorso',
+          it: { title: 'Porta del Soccorso', zoneLbl: 'Città Alta – Nord-Ovest', note: 'Ciottolato e tratto sterrato in discesa. Chi sceglie il percorso accessibile riscende in funicolare a Colle Aperto e utilizza la scheda digitale 360°.', tags: ['Sterrato', 'Ciottolato', '360°'] },
+          en: { title: 'Porta del Soccorso', zoneLbl: 'Upper Town – NW', note: 'Uneven cobblestones and dirt path downhill. Step-free visitors return to Colle Aperto by funicular and open the 360° digital card.', tags: ['Dirt path', 'Cobbles', '360°'] }
+        },
+        A5: {
+          code: 'A5', zone: 'alta', acc: 'red', has360: true,
+          lat: 45.7061, lng: 9.6542, mapsQuery: 'Orto Botanico di Bergamo Lorenzo Rota',
+          panoTheme: 'botanico',
+          it: { title: 'Polveriera (Orto Botanico)', zoneLbl: 'Città Alta – Ovest', note: 'Area Scaletta di Colle Aperto con scalini e breve salita; verificare orari stagionali dell’Orto Botanico. Scheda 360° prevista per visita step-free.', tags: ['Scalini', 'Orari stag.', '360°'] },
+          en: { title: 'Polveriera (Botanical Garden)', zoneLbl: 'Upper Town – West', note: 'Scaletta di Colle Aperto area with steps and short climb; check seasonal Botanical Garden hours. 360° card provided for step-free access.', tags: ['Steps', 'Seasonal', '360°'] }
+        },
+        A6: {
+          code: 'A6', zone: 'alta', acc: 'yellow', has360: false,
+          lat: 45.7046, lng: 9.6584, mapsQuery: 'Piazza della Cittadella, Bergamo',
+          panoTheme: 'plaza',
+          it: { title: 'Cittadella (pausa caffè / servizi)', zoneLbl: 'Città Alta – Ovest', note: 'Bar, bagni, aree ombreggiate e musei interni. Accessibile via Piazza della Cittadella evitando la scaletta. Ideale per famiglie.', tags: ['Bar', 'Bagni', 'Ombra'] },
+          en: { title: 'Cittadella (coffee / restrooms)', zoneLbl: 'Upper Town – West', note: 'Cafés, restrooms, shaded seating, and museums. Accessible via Piazza della Cittadella avoiding the steps. Family-friendly.', tags: ['Café', 'Restrooms', 'Shade'] }
+        },
+        A7: {
+          code: 'A7', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7048, lng: 9.6566, mapsQuery: 'Pasticceria La Marianna, Largo Colle Aperto, Bergamo',
+          panoTheme: 'plaza',
+          it: { title: 'Pausa — La Marianna (consigliata)', zoneLbl: 'Largo Colle Aperto', note: 'Tappa gastronomica storica (celebre stracciatella); comoda in piano per tutte le età prima di imboccare Viale delle Mura.', tags: ['Pausa', 'In piano', 'Storica'] },
+          en: { title: 'Break — La Marianna (recommended)', zoneLbl: 'Largo Colle Aperto', note: 'Historic gelato and pastry stop (home of stracciatella); flat and convenient for all ages before Viale delle Mura.', tags: ['Break', 'Flat', 'Historic'] }
+        },
+        A8: {
+          code: 'A8', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7042, lng: 9.6572, mapsQuery: 'Porta Sant\'Alessandro, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Porta Sant’Alessandro', zoneLbl: 'Città Alta – Ovest', note: 'Adiacente a Colle Aperto. Accesso diretto al tratto pianeggiante, asfaltato e panoramico di Viale delle Mura.', tags: ['Mura Venete', 'In piano', 'Step-free'] },
+          en: { title: 'Porta Sant’Alessandro', zoneLbl: 'Upper Town – West', note: 'Adjacent to Colle Aperto. Direct step-free access to the flat, paved panoramic walkway along Viale delle Mura.', tags: ['Venetian Walls', 'Flat', 'Step-free'] }
+        },
+        A9: {
+          code: 'A9', zone: 'alta', acc: 'green', has360: true,
+          lat: 45.7016, lng: 9.6582, mapsQuery: 'Cannoniera San Giovanni, Viale delle Mura, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Cannoniera San Giovanni e baluardo', zoneLbl: 'Città Alta – Sud-Ovest', note: 'Vista esterna pienamente accessibile (ext.). Verificare giorni e orari di apertura per l’eventuale visita interna.', tags: ['Esterno OK', 'Panorama', 'Orari int.'] },
+          en: { title: 'San Giovanni Cannon Vault & Bastion', zoneLbl: 'Upper Town – SW', note: 'Exterior view is fully step-free. Check opening days and hours for interior access.', tags: ['Ext. OK', 'Viewpoint', 'Int. hours'] }
+        },
+        A10: {
+          code: 'A10', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7012, lng: 9.6601, mapsQuery: 'Baluardo di San Giovanni, Viale delle Mura, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'I Baluardi (QR panoramico)', zoneLbl: 'Perimetro Mura', note: 'Scheda QR di orientamento sull’intero sistema dei baluardi lungo Viale delle Mura, completamente in piano.', tags: ['QR panoramico', 'In piano'] },
+          en: { title: 'The Bastions (panoramic QR)', zoneLbl: 'Walls Perimeter', note: 'Orientation QR card introducing the full bastion system along the flat Viale delle Mura promenade.', tags: ['Panoramic QR', 'Flat'] }
+        },
+        A11: {
+          code: 'A11', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7008, lng: 9.6626, mapsQuery: 'Viale delle Mura, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Le Cortine (QR panoramico)', zoneLbl: 'Perimetro Mura', note: 'Scheda QR dedicata ai tratti lineari (cortine) tra un baluardo e l’altro nel percorso verso Porta San Giacomo.', tags: ['QR panoramico', 'In piano'] },
+          en: { title: 'The Curtain Walls (panoramic QR)', zoneLbl: 'Walls Perimeter', note: 'Orientation QR card covering the straight wall sections (cortine) linking the bastions toward Porta San Giacomo.', tags: ['Panoramic QR', 'Flat'] }
+        },
+        A12: {
+          code: 'A12', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7005, lng: 9.6645, mapsQuery: 'Porta San Giacomo, Bergamo',
+          panoTheme: 'giacomo',
+          it: { title: 'Porta San Giacomo (snodo pausa / uscita)', zoneLbl: 'Città Alta – Sud', note: 'Affaccio panoramico senza barriere. Punto ideale per pausa pranzo (deviazione Piazza Vecchia / Via Colleoni ~5–8 min) o taglio percorso via Funicolare di Città Alta.', tags: ['Pausa pranzo', 'Uscita rapida', 'Panorama'] },
+          en: { title: 'Porta San Giacomo (lunch / exit hub)', zoneLbl: 'Upper Town – South', note: 'Step-free panoramic overlook. Ideal lunch spot (detour to Piazza Vecchia / Via Colleoni ~5–8 min) or quick exit via the Upper Town Funicular.', tags: ['Lunch hub', 'Quick exit', 'Viewpoint'] }
+        },
+        A13: {
+          code: 'A13', zone: 'alta', acc: 'yellow', has360: true,
+          lat: 45.7024, lng: 9.6669, mapsQuery: 'Rocca di Bergamo, Piazzale Brigata Legnano, Bergamo',
+          panoTheme: 'rocca',
+          it: { title: 'Rocca di Bergamo', zoneLbl: 'Città Alta – Est', note: 'Breve salita da Via Porta Dipinta / Piazza Mercato delle Scarpe. Verificare aperture. Esclusa nel percorso Step-Free e sostituita da scheda digitale 360°.', tags: ['Salita', 'Orari', '360°'] },
+          en: { title: 'Rocca di Bergamo Fortress', zoneLbl: 'Upper Town – East', note: 'Short climb from Via Porta Dipinta / Piazza Mercato delle Scarpe. Check opening hours. Replaced by a 360° card in Step-Free mode.', tags: ['Uphill', 'Hours', '360°'] }
+        },
+        A14: {
+          code: 'A14', zone: 'alta', acc: 'yellow', has360: false,
+          lat: 45.7077, lng: 9.6656, mapsQuery: 'Porta San Lorenzo, Bergamo',
+          panoTheme: 'plaza',
+          it: { title: 'Porta San Lorenzo', zoneLbl: 'Città Alta – Nord', note: 'Tratto tranquillo lungo Via San Lorenzo con lieve pendenza / ciottolato urbano.', tags: ['Tranquillo', 'Ciottolato'] },
+          en: { title: 'Porta San Lorenzo', zoneLbl: 'Upper Town – North', note: 'Quiet stretch along Via San Lorenzo with gentle slope and urban cobblestones.', tags: ['Quiet', 'Cobbles'] }
+        },
+        A15: {
+          code: 'A15', zone: 'alta', acc: 'green', has360: false,
+          lat: 45.7047, lng: 9.6708, mapsQuery: 'Porta Sant\'Agostino, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Porta Sant’Agostino (snodo uscita bus)', zoneLbl: 'Città Alta – Est', note: 'Area riqualificata senza barriere architettoniche. Disponibili autobus urbani diretti verso Città Bassa e stazione se si è stanchi.', tags: ['Step-free', 'Uscita bus', 'Riqualificata'] },
+          en: { title: 'Porta Sant’Agostino (bus exit hub)', zoneLbl: 'Upper Town – East', note: 'Barrier-free restored area. Direct urban buses to Lower Town and the railway station available if tired.', tags: ['Step-free', 'Bus exit', 'Restored'] }
+        },
+        A16: {
+          code: 'A16', zone: 'alta', acc: 'yellow', has360: true,
+          lat: 45.7037, lng: 9.6706, mapsQuery: 'Cannoniera di San Michele, Viale delle Mura, Bergamo',
+          panoTheme: 'walls',
+          it: { title: 'Cannoniera San Michele e baluardo', zoneLbl: 'Città Alta – Sud-Est', note: 'Zona Fara. Vista esterna (ext.); verificare aperture interne e accessibilità effettiva del varco.', tags: ['Zona Fara', 'Esterno', 'Orari int.'] },
+          en: { title: 'San Michele Cannon Vault & Bastion', zoneLbl: 'Upper Town – SE', note: 'Fara area. Exterior view; verify interior opening hours and entrance accessibility.', tags: ['Fara area', 'Exterior', 'Int. hours'] }
+        },
+        A17: {
+          code: 'A17', zone: 'bassa', acc: 'green', has360: false,
+          lat: 45.6997, lng: 9.6746, mapsQuery: 'Torre del Galgario, Bergamo',
+          panoTheme: 'urban',
+          it: { title: 'Torre del Galgario', zoneLbl: 'Città Bassa', note: 'Sosta verde consigliata tra Parco Suardi e Borgo Pignolo / Accademia Carrara. Raggiungibile a piedi in discesa o con bus ATB.', tags: ['Parco Suardi', 'Sosta verde', 'In piano'] },
+          en: { title: 'Galgario Tower', zoneLbl: 'Lower Town', note: 'Recommended green break near Parco Suardi and Borgo Pignolo / Accademia Carrara. Reached downhill on foot or by ATB bus.', tags: ['Parco Suardi', 'Green break', 'Flat'] }
+        },
+        A18: {
+          code: 'A18', zone: 'bassa', acc: 'green', has360: false,
+          lat: 45.6951, lng: 9.6703, mapsQuery: 'Muraine, Via Giuseppe Camozzi, Bergamo',
+          panoTheme: 'urban',
+          it: { title: 'Muraine (chiusura anello)', zoneLbl: 'Città Bassa', note: 'Chiusura del tracciato storico inferiore in zona Porta Nuova. Rientro opzionale in stazione in 5–8 min in piano.', tags: ['Chiusura', 'In piano', 'Città Bassa'] },
+          en: { title: 'Muraine (loop finish)', zoneLbl: 'Lower Town', note: 'End of the lower historic defensive line in the Porta Nuova area. Optional 5–8 min flat return to the station.', tags: ['Finish', 'Flat', 'Lower Town'] }
+        }
+      };
+
+      // Dizionario IT / EN integrale
+      const I18N = {
+        it: {
+          brandSub: 'Anniversario UNESCO 2017–2027 · Guida giornaliera adattiva',
+          contrastBtn: '◐ Alto contrasto',
+          contrastOn: '● Alto contrasto attivo',
+          shareBtn: '🔗 Condividi',
+          printBtn: '🖨️ Stampa',
+          heroBadge: 'UNESCO 2017–2027 · Opere di difesa veneziane',
+          heroTitle: 'Un’unica giornata adattata al tuo passo',
+          heroDesc: 'Scegli punto di partenza, ritmo, accessibilità ed estensione: ordine delle tappe, orari stimati, indicazioni Google Maps, audio-guide con sottotitoli e schede 360° si aggiornano istantaneamente.',
+          presetFamily: '👨‍👩‍👧‍👦 Famiglia Step-Free',
+          presetYoung: '⚡ Giovani Full Day',
+          presetCar: '🚗 Auto · Solo Città Alta',
+          presetSenior: '🌿 Senior · Passo calmo',
+          phase1Title: 'Fase 1 — Configura il tuo percorso',
+          phase1Sub: 'Le scelte aggiornano subito sequenza tappe, tempi stimati, orari e indicazioni di arrivo.',
+          resetProgress: '↺ Azzera tappe visitate',
+          lblOrigin: '1. Punto di partenza (obbligatorio)',
+          gpsBtn: '📍 Rileva GPS e parti dalla tappa più vicina',
+          origStation: '🚆 Stazione (Opzione A)',
+          origStationSub: 'Città Bassa · treno o bus · +5–8 min a Porta Nuova',
+          origPn: '🏛️ Porta Nuova (Opzione A2)',
+          origPnSub: 'Città Bassa · bus ATB Linea 1 diretto',
+          origFara: '🚗 Parking Fara (Opzione B)',
+          origFaraSub: 'Città Alta Est · completo o solo Città Alta',
+          origCurrent: '📍 Posizione attuale',
+          origCurrentSub: 'Non passa da Stazione / Porta Nuova',
+          lblPace: '2. Profilo età e passo',
+          paceYoung: '⚡ Giovani',
+          paceAdult: '🚶 Adulti',
+          paceFamily: '👨‍👩‍👧 Famiglie',
+          paceFamilySub: '1,35× + soste',
+          paceSenior: '🌿 Senior',
+          paceSeniorSub: '1,45× + mezzi',
+          lblAcc: '3. Accessibilità',
+          accStd: '🥾 Standard',
+          accStdSub: 'A piedi + mezzi pubblici',
+          accSf: '♿ Step-Free',
+          accSfSub: 'Senza gradini né sconnesso',
+          lblScope: '4. Estensione e orario',
+          scopeFull: '🗺️ Giornata intera',
+          scopeFullSub: 'Alta + Città Bassa',
+          scopeAlta: '🏰 Solo Città Alta',
+          scopeAltaSub: 'Percorso compatto',
+          startTimeLbl: '🕐 Ora di partenza',
+          kpiWalkLbl: 'Cammino stimato',
+          kpiTotalLbl: 'Durata giornata',
+          kpiClockLbl: 'Fascia oraria',
+          kpiClockSub: 'Pausa pranzo stimata inclusa',
+          kpiProgLbl: 'Progresso tappe',
+          kpiProgSub: 'Segna le tappe mano a mano',
+          kpiStepFreeNote: 'Profilo Step-Free (ruote/in piano)',
+          kpiComputedNote: 'Calcolato sulle tratte attive',
+          kpiOfficialNote: 'Riferimento tabella ufficiale',
+          kpiBreaksPrefix: 'Pause/visite stimate:',
+          tabItinerary: '🧭 Itinerario',
+          tabLogistics: '🍽️ Soste & Uscite rapide',
+          tabChecklist: '✅ Verifica sul campo',
+          tabTable: '📊 Tabella tempi',
+          tabAtlas: '🏛️ Atlante UNESCO',
+          firstStopMaps: '🧭 Portami alla 1ª tappa',
+          sf360Badge: '♿ Contenuti digitali sostitutivi',
+          sf360Title: 'Tappe escluse dal percorso Step-Free — esplora in 360°',
+          sf360Desc: 'Evitate per gradini, ciottolato sconnesso o pendenza ripida: apri le anteprime panoramiche con audio e sottotitoli.',
+          open360: '🔄 Apri 360° / Audio',
+          searchPh: 'Cerca tappa, porta, baluardo...',
+          zoneAll: 'Tutte le zone',
+          zoneBassa: 'Città Bassa',
+          zoneAlta: 'Città Alta',
+          zoneVig: 'San Vigilio',
+          accfAll: 'Tutti',
+          legGreen: 'Step-free',
+          legYellow: 'Attenzione',
+          legRed: 'Non step-free / 360°',
+          mapsNote: '📍 Google Maps parte sempre dalla tua posizione attuale',
+          emptyTitle: 'Nessuna tappa corrisponde ai filtri',
+          clearFilters: 'Mostra tutte le tappe',
+          mapsBtn: 'Indicazioni',
+          qrBtn: 'QR / Audio',
+          markDone: 'Segna fatta',
+          markedDone: '✓ Visitata',
+          modeWalk: 'A piedi',
+          modeTransit: 'Mezzi / Funicolare',
+          modeStart: 'Partenza',
+          modeAdj: 'Adiacente',
+          lunchCardTitle: 'Pausa pranzo consigliata',
+          lunchCardSub: 'Area Piazza della Cittadella oppure deviazione di 5–8 min verso Piazza Vecchia / Via Colleoni (dallo snodo Porta San Giacomo).',
+          eveningWarn: 'Attenzione: con questa ora di partenza e profilo, la fine stimata supera le 18:30. Valuta la variante “Solo Città Alta” o anticipa la partenza.',
+          logFoodTitle: '🍝 Soste gastronomiche e pause',
+          logGearTitle: '🎒 Equipaggiamento e comfort',
+          logCheckTitle: '⚠️ Verifiche obbligatorie prima di partire',
+          logExitTitle: '🚪 Punti di uscita rapida',
+          logLinksTitle: '🔗 Portali ufficiali da collegare prima della pubblicazione',
+          logLinksSub: 'Evitare orari e tariffe fisse nei testi statici: rimandare sempre alle pagine aggiornate di ATB, Parking Fara, Orto Botanico e Museo delle Storie.',
+          logFood: [
+            '<strong>Largo Colle Aperto — Pasticceria La Marianna:</strong> sosta storica per stracciatella e caffè, ideale tra Cittadella e Porta Sant’Alessandro.',
+            '<strong>Piazza della Cittadella:</strong> comoda per famiglie (spazio aperto, bar, servizi e musei).',
+            '<strong>Piazza Vecchia / Via Colleoni:</strong> deviazione di 5–8 min dalla tratta San Giacomo–Rocca con ampia offerta per pranzo, forni storici e specialità bergamasche (casoncelli, polenta e osei dolce).',
+            '<strong>Parco Suardi / Borgo Pignolo:</strong> pausa verde e tranquilla prima dell’arrivo in zona Porta Nuova / Sentierone.'
+          ],
+          logGear: [
+            '<strong>Calzature:</strong> scarpe chiuse comode, indispensabili per il tratto San Vigilio–Porta del Soccorso e i tratti storici acciottolati.',
+            '<strong>Idratazione:</strong> borraccia riutilizzabile (verificare fontanelle attive sul percorso).',
+            '<strong>Abbigliamento:</strong> giacca leggera anche nelle mezze stagioni: Viale delle Mura è esposto al vento.'
+          ],
+          logCheck: [
+            '<strong>Trasporti ATB:</strong> orari aggiornati di bus Linea 1 e possibili manutenzioni programmate delle due funicolari.',
+            '<strong>Parcheggio:</strong> tariffe e accessi pedonali / ascensori aggiornati di Parking Fara.',
+            '<strong>Aperture interne:</strong> verificare giorni e orari di Castello di San Vigilio, Orto Botanico, Rocca e Cannoniere San Giovanni e San Michele.'
+          ],
+          logExit: [
+            '<strong>Porta San Giacomo:</strong> Funicolare di Città Alta per scendere rapidamente in Città Bassa.',
+            '<strong>Porta Sant’Agostino:</strong> autobus urbani diretti verso centro e stazione ferroviaria (area senza barriere).'
+          ],
+          clTitle: 'Verifica completezza e aspetti da confermare',
+          clSub: 'Spunta gli elementi già validati sul campo prima della pubblicazione definitiva del sito e dei QR code.',
+          clReset: '↺ Azzera',
+          tblTitle: 'Tempi stimati per l’intera giornata (in base a età e passo)',
+          tblSub: 'Include cammino ricalcolato sul passo selezionato, bus/funicolari con attese e pause/visite/pranzo (~2–2,5 h svelto, ~2,5–3,5 h standard, ~3–4 h famiglie e senior). La cella evidenziata corrisponde alla tua selezione attuale.',
+          thProfile: 'Profilo utente',
+          thStation: 'Opzione A: da Stazione',
+          thPn: 'Opzione A2: da Porta Nuova',
+          thFaraFull: 'Opzione B: da Parking Fara (completo)',
+          thFaraAlta: 'Opzione B2: da Parking Fara (solo Città Alta)',
+          walkLblTbl: 'Cammino',
+          totLblTbl: 'Totale giornata',
+          atlasTitle: 'Atlante difensivo UNESCO — Completezza e punti bonus',
+          atlasSub: 'Elenco strutturato degli elementi della mappa UNESCO e della bozza progettuale da allineare nella nomenclatura ufficiale e nelle schede di approfondimento.',
+          modalCopy: '📋 Copia link QR',
+          modalAudioLbl: '🎧 Audio-guida & sottotitoli',
+          audioPlay: '▶ Ascolta',
+          audioStop: '■ Stop',
+          modalPanoLbl: '🔄 Anteprima panoramica 360° (trascina)',
+          modalMaps: '🧭 Portami qui (Google Maps)',
+          panoDisclaimer: 'Anteprima digitale illustrativa — da sostituire con foto 360° ufficiali',
+          toastShareOk: 'Link dell’itinerario configurato copiato!',
+          toastQrCopy: 'Link scheda QR copiato!',
+          toastResetDone: 'Progresso tappe azzerato.',
+          toastGpsSearching: 'Rilevamento posizione GPS in corso...',
+          toastGpsDenied: 'GPS non disponibile: impostata partenza da Posizione attuale senza passare da Stazione o Porta Nuova.',
+          toastGpsOk: 'Tappa più vicina rilevata:',
+          toastAudioFallback: 'Sintesi vocale non disponibile: sottotitoli evidenziati.',
+          footer1: 'Bergamo Fortezza Digitale Aperta · Progetto Anniversario UNESCO 2017–2027',
+          footer2: 'Testi neutri e operativi predisposti per integrazione storica e validazione finale.',
+          profileNames: { young: 'Giovani / passo svelto', adult: 'Adulti / passo standard', family: 'Famiglie / bambini', senior: 'Senior / passo calmo' },
+          checklist: [
+            { id: 'c1', cat: 'Sistema UNESCO', text: 'Verificare inserimento di Ex chiesa di Sant’Alessandro (Basilica Alessandrina) e/o Sant’Alessandro in Colonna.' },
+            { id: 'c2', cat: 'Sistema UNESCO', text: 'Confermare se includere il Forte di San Domenico (elemento 3c mappa UNESCO).' },
+            { id: 'c3', cat: 'Sistema UNESCO', text: 'Mappare Piattaforme (Santa Grata, Sant’Andrea) e Casermette nelle schede dedicate.' },
+            { id: 'c4', cat: 'Nomenclatura', text: 'Allineare i nomi dei Baluardi tra documento (9 nomi) e mappa UNESCO (inclusi Sant’Alessandro, Fara, San Giacomo, Pallone, Sant’Agostino).' },
+            { id: 'c5', cat: 'Nomenclatura', text: 'Elencare ufficialmente tutte le 12 Cortine (2a–2l) nella scheda collegata.' },
+            { id: 'c6', cat: 'Rete idrica & urbana', text: 'Valutare inserimento Cisterne (Mascheroni, Fontanone Visconteo, San Vigilio, Mercato delle Scarpe), Fontane storiche e Acquedotto Magistrale.' },
+            { id: 'c7', cat: 'Hub / Musei', text: 'Inserire come tappe bonus il Visitor Centre UNESCO (Torre del Gombito) e il percorso Mura di Bergamo: il Museo.' },
+            { id: 'c8', cat: 'QR / Tecnologia', text: 'Confermare con enti competenti l’uso di QR code fisici vs sola geolocalizzazione / supporti brochure esistenti.' },
+            { id: 'c9', cat: 'Servizi campo', text: 'Mappare posizioni reali di bagni pubblici (anche accessibili), fontanelle potabili, panchine ombreggiate e fermate ATB con pedana.' },
+            { id: 'c10', cat: 'Collaudo', text: 'Misurare sul posto tempi reali, dislivello uscita ascensore Parking Fara e accessibilità attuale delle due funicolari.' },
+            { id: 'c11', cat: 'Dati variabili', text: 'Collegare link ufficiali aggiornati per orari stagionali, aperture straordinarie cannoniere e tariffe ATB / Parking Fara.' },
+            { id: 'c12', cat: 'Digitale & Fonti', text: 'Completare traduzioni IT/EN, sottotitoli audio e tracciatura rigorosa di fonti e copyright per validazione Museo delle Storie.' }
+          ],
+          atlas: [
+            { title: '🚪 Porte delle Mura Venete', badge: 'Complete', items: ['Porta San Giacomo', 'Porta Sant’Alessandro', 'Porta San Lorenzo', 'Porta Sant’Agostino', 'Porta del Soccorso (militare secondaria)'] },
+            { title: '🏰 Baluardi da allineare alla mappa UNESCO', badge: 'Da verificare', items: ['Lista precedente (9): San Giovanni, San Gottardo, San Vigilio, Pallavicino, Castagneta, San Pietro, Valverde, San Lorenzo, San Michele', 'Nomi aggiuntivi sulla mappa UNESCO: Sant’Alessandro, della Fara, di San Giacomo, del Pallone, di Sant’Agostino'] },
+            { title: '🧱 Le 12 Cortine & opere minori', badge: 'Da completare', items: ['Cortine 2a–2l da elencare integralmente nella scheda dedicata', 'Piattaforme: Santa Grata e Sant’Andrea', 'Casermette lungo il perimetro difensivo'] },
+            { title: '💧 Tessuto urbano e rete idrica UNESCO', badge: 'Approfondimento', items: ['Cisterne: Piazza Mascheroni, Fontanone Visconteo, Forte San Vigilio, Piazza Mercato delle Scarpe', 'Fontane: del Vàgine, del Lantro, Sant’Agostino (prospettica 1575), della Boccola', 'Acquedotto Magistrale, Piazza Vecchia, Piazza Mascheroni, Palazzo del Podestà'] },
+            { title: '🏛️ Hub UNESCO, musei & punti in sospeso', badge: 'Tappe bonus', items: ['Visitor Centre UNESCO (Torre del Gombito)', 'Percorso “Mura di Bergamo: il Museo”', 'Ex chiesa di Sant’Alessandro / Sant’Alessandro in Colonna', 'Forte di San Domenico (3c mappa UNESCO)'] }
+          ]
+        },
+        en: {
+          brandSub: 'UNESCO Anniversary 2017–2027 · Adaptive day guide',
+          contrastBtn: '◐ High contrast',
+          contrastOn: '● High contrast active',
+          shareBtn: '🔗 Share',
+          printBtn: '🖨️ Print',
+          heroBadge: 'UNESCO 2017–2027 · Venetian Works of Defence',
+          heroTitle: 'A single day tailored to your pace',
+          heroDesc: 'Pick starting point, pace, accessibility, and route length: stop sequence, clock schedule, Google Maps directions, subtitled audio guides, and 360° previews update instantly.',
+          presetFamily: '👨‍👩‍👧‍👦 Family Step-Free',
+          presetYoung: '⚡ Young Full Day',
+          presetCar: '🚗 Car · Upper Town only',
+          presetSenior: '🌿 Senior · Calm pace',
+          phase1Title: 'Phase 1 — Configure your route',
+          phase1Sub: 'Selections instantly update stop order, time estimates, clock schedule, and navigation links.',
+          resetProgress: '↺ Reset visited stops',
+          lblOrigin: '1. Starting point (required)',
+          gpsBtn: '📍 Use GPS & start at nearest stop',
+          origStation: '🚆 Station (Option A)',
+          origStationSub: 'Lower Town · train or bus · +5–8 min to Porta Nuova',
+          origPn: '🏛️ Porta Nuova (Option A2)',
+          origPnSub: 'Lower Town · direct ATB Bus Line 1',
+          origFara: '🚗 Parking Fara (Option B)',
+          origFaraSub: 'Upper Town East · full loop or Upper Town only',
+          origCurrent: '📍 Current location',
+          origCurrentSub: 'Skips Station / Porta Nuova',
+          lblPace: '2. Age profile & pace',
+          paceYoung: '⚡ Young',
+          paceAdult: '🚶 Adults',
+          paceFamily: '👨‍👩‍👧 Families',
+          paceFamilySub: '1.35× + breaks',
+          paceSenior: '🌿 Senior',
+          paceSeniorSub: '1.45× + transit',
+          lblAcc: '3. Accessibility',
+          accStd: '🥾 Standard',
+          accStdSub: 'Walking + public transit',
+          accSf: '♿ Step-Free',
+          accSfSub: 'No steps or rough cobbles',
+          lblScope: '4. Route length & start time',
+          scopeFull: '🗺️ Full day',
+          scopeFullSub: 'Upper + Lower Town',
+          scopeAlta: '🏰 Upper Town only',
+          scopeAltaSub: 'Compact loop',
+          startTimeLbl: '🕐 Start time',
+          kpiWalkLbl: 'Estimated walking',
+          kpiTotalLbl: 'Total day duration',
+          kpiClockLbl: 'Clock schedule',
+          kpiClockSub: 'Includes estimated lunch break',
+          kpiProgLbl: 'Stop progress',
+          kpiProgSub: 'Check off stops as you go',
+          kpiStepFreeNote: 'Step-Free profile (flat/wheeled)',
+          kpiComputedNote: 'Calculated from active legs',
+          kpiOfficialNote: 'Official reference table',
+          kpiBreaksPrefix: 'Estimated breaks/visits:',
+          tabItinerary: '🧭 Itinerary',
+          tabLogistics: '🍽️ Breaks & Quick Exits',
+          tabChecklist: '✅ Field Verification',
+          tabTable: '📊 Time Table',
+          tabAtlas: '🏛️ UNESCO Atlas',
+          firstStopMaps: '🧭 Take me to 1st stop',
+          sf360Badge: '♿ Digital replacement cards',
+          sf360Title: 'Stops skipped in Step-Free mode — explore in 360°',
+          sf360Desc: 'Skipped due to steps, rough cobbles, or steep climb: open panoramic previews with audio and subtitles.',
+          open360: '🔄 Open 360° / Audio',
+          searchPh: 'Search stop, gate, bastion...',
+          zoneAll: 'All zones',
+          zoneBassa: 'Lower Town',
+          zoneAlta: 'Upper Town',
+          zoneVig: 'San Vigilio',
+          accfAll: 'All',
+          legGreen: 'Step-free',
+          legYellow: 'Caution',
+          legRed: 'Non step-free / 360°',
+          mapsNote: '📍 Google Maps always starts from your current location',
+          emptyTitle: 'No stops match the active filters',
+          clearFilters: 'Show all stops',
+          mapsBtn: 'Directions',
+          qrBtn: 'QR / Audio',
+          markDone: 'Mark done',
+          markedDone: '✓ Visited',
+          modeWalk: 'Walk',
+          modeTransit: 'Transit / Funicular',
+          modeStart: 'Start',
+          modeAdj: 'Adjacent',
+          lunchCardTitle: 'Recommended lunch break',
+          lunchCardSub: 'Piazza della Cittadella area or a 5–8 min detour to Piazza Vecchia / Via Colleoni (from Porta San Giacomo hub).',
+          eveningWarn: 'Heads-up: with this start time and profile, the estimated finish goes past 18:30. Consider “Upper Town only” or an earlier start.',
+          logFoodTitle: '🍝 Food stops & breaks',
+          logGearTitle: '🎒 Gear & comfort',
+          logCheckTitle: '⚠️ Required checks before departure',
+          logExitTitle: '🚪 Quick exit points',
+          logLinksTitle: '🔗 Official portals to link before launch',
+          logLinksSub: 'Avoid hard-coding seasonal hours and fares in static text: link directly to ATB, Parking Fara, Botanical Garden, and Museo delle Storie.',
+          logFood: [
+            '<strong>Largo Colle Aperto — Pasticceria La Marianna:</strong> historic stop for stracciatella gelato and coffee between Cittadella and Porta Sant’Alessandro.',
+            '<strong>Piazza della Cittadella:</strong> family-friendly open square with cafés, restrooms, and museums.',
+            '<strong>Piazza Vecchia / Via Colleoni:</strong> 5–8 min detour from the San Giacomo–Rocca stretch with historic bakeries and Bergamo specialties.',
+            '<strong>Parco Suardi / Borgo Pignolo:</strong> calm green break before reaching Porta Nuova / Sentierone.'
+          ],
+          logGear: [
+            '<strong>Footwear:</strong> comfortable closed shoes, essential for San Vigilio–Porta del Soccorso and cobblestone lanes.',
+            '<strong>Hydration:</strong> refillable water bottle.',
+            '<strong>Layers:</strong> light wind jacket even in shoulder seasons: Viale delle Mura is exposed to wind.'
+          ],
+          logCheck: [
+            '<strong>ATB transit:</strong> updated Bus Line 1 timetable and scheduled maintenance for both funiculars.',
+            '<strong>Parking:</strong> current Parking Fara fares and pedestrian lift access.',
+            '<strong>Interior openings:</strong> verify hours for San Vigilio Castle, Botanical Garden, Rocca, and San Giovanni / San Michele cannon vaults.'
+          ],
+          logExit: [
+            '<strong>Porta San Giacomo:</strong> Upper Town Funicular for a quick descent to Lower Town.',
+            '<strong>Porta Sant’Agostino:</strong> direct urban buses to the centre and railway station (step-free area).'
+          ],
+          clTitle: 'Completeness & field verification items',
+          clSub: 'Check off validated items before launching the final website and QR materials.',
+          clReset: '↺ Reset',
+          tblTitle: 'Estimated full-day times (by age and pace)',
+          tblSub: 'Includes pace-adjusted walking, transit/funicular waits, and breaks/visits/lunch (~2–2.5 h fast, ~2.5–3.5 h standard, ~3–4 h families/senior). The highlighted cell matches your active choice.',
+          thProfile: 'User profile',
+          thStation: 'Option A: from Station',
+          thPn: 'Option A2: from Porta Nuova',
+          thFaraFull: 'Option B: from Parking Fara (full)',
+          thFaraAlta: 'Option B2: from Parking Fara (Upper Town)',
+          walkLblTbl: 'Walk',
+          totLblTbl: 'Full day',
+          atlasTitle: 'UNESCO Defensive Atlas — Completeness & bonus items',
+          atlasSub: 'Structured overview of UNESCO map features and project draft items to harmonize before publishing deep-dive cards.',
+          modalCopy: '📋 Copy QR link',
+          modalAudioLbl: '🎧 Audio guide & subtitles',
+          audioPlay: '▶ Play',
+          audioStop: '■ Stop',
+          modalPanoLbl: '🔄 360° panoramic preview (drag)',
+          modalMaps: '🧭 Take me here (Google Maps)',
+          panoDisclaimer: 'Illustrative digital preview — replace with official 360° photos',
+          toastShareOk: 'Configured itinerary link copied!',
+          toastQrCopy: 'QR card link copied!',
+          toastResetDone: 'Visited stops reset.',
+          toastGpsSearching: 'Detecting GPS location...',
+          toastGpsDenied: 'GPS unavailable: set to Current location skipping Station / Porta Nuova.',
+          toastGpsOk: 'Nearest stop detected:',
+          toastAudioFallback: 'Speech synthesis unavailable: subtitles highlighted.',
+          footer1: 'Bergamo Fortezza Digitale Aperta · UNESCO Anniversary Project 2017–2027',
+          footer2: 'Neutral operational copy ready for historical deep-dives and final validation.',
+          profileNames: { young: 'Young / fast pace', adult: 'Adults / standard pace', family: 'Families / children', senior: 'Senior / calm pace' },
+          checklist: [
+            { id: 'c1', cat: 'UNESCO System', text: 'Verify inclusion of former Sant’Alessandro church (Basilica Alessandrina) and/or Sant’Alessandro in Colonna.' },
+            { id: 'c2', cat: 'UNESCO System', text: 'Confirm whether to include San Domenico Fort (item 3c on the UNESCO map).' },
+            { id: 'c3', cat: 'UNESCO System', text: 'Map Platforms (Santa Grata, Sant’Andrea) and Casemates in dedicated cards.' },
+            { id: 'c4', cat: 'Naming', text: 'Reconcile Bastion names between earlier list (9 names) and UNESCO map (Sant’Alessandro, Fara, San Giacomo, Pallone, Sant’Agostino).' },
+            { id: 'c5', cat: 'Naming', text: 'List all 12 Curtain Walls (2a–2l) officially in the linked card.' },
+            { id: 'c6', cat: 'Water & Urban', text: 'Review inclusion of Cisterns, historic Fountains, and the Acquedotto Magistrale.' },
+            { id: 'c7', cat: 'Hubs / Museums', text: 'Add UNESCO Visitor Centre (Torre del Gombito) and “Mura di Bergamo: il Museo” as bonus stops.' },
+            { id: 'c8', cat: 'QR / Tech', text: 'Confirm with local authorities physical QR code placement vs geolocation / printed brochure QR codes.' },
+            { id: 'c9', cat: 'Field Services', text: 'Map verified restrooms (incl. accessible), drinking fountains, shaded benches, and ramp-equipped ATB stops.' },
+            { id: 'c10', cat: 'Testing', text: 'Field-test actual times, Parking Fara lift exit slope, and current accessibility of both funiculars.' },
+            { id: 'c11', cat: 'Live Data', text: 'Link official updated portals for seasonal hours, cannon vault openings, and ATB / Parking Fara fares.' },
+            { id: 'c12', cat: 'Digital & Sources', text: 'Finalize IT/EN copy, audio subtitles, and source/copyright tracking for Museo delle Storie validation.' }
+          ],
+          atlas: [
+            { title: '🚪 Venetian Wall Gates', badge: 'Complete', items: ['Porta San Giacomo', 'Porta Sant’Alessandro', 'Porta San Lorenzo', 'Porta Sant’Agostino', 'Porta del Soccorso (secondary military gate)'] },
+            { title: '🏰 Bastions to reconcile with UNESCO map', badge: 'To verify', items: ['Earlier list (9): San Giovanni, San Gottardo, San Vigilio, Pallavicino, Castagneta, San Pietro, Valverde, San Lorenzo, San Michele', 'Additional UNESCO map names: Sant’Alessandro, della Fara, San Giacomo, Pallone, Sant’Agostino'] },
+            { title: '🧱 12 Curtain Walls & secondary works', badge: 'To complete', items: ['Curtains 2a–2l to be listed in full inside the linked card', 'Platforms: Santa Grata and Sant’Andrea', 'Casemates along the defensive perimeter'] },
+            { title: '💧 Urban fabric & UNESCO water network', badge: 'Deep-dive', items: ['Cisterns: Piazza Mascheroni, Fontanone Visconteo, San Vigilio, Piazza Mercato delle Scarpe', 'Fountains: Vàgine, Lantro, Sant’Agostino (1575 perspective), Boccola', 'Acquedotto Magistrale, Piazza Vecchia, Piazza Mascheroni, Palazzo del Podestà'] },
+            { title: '🏛️ UNESCO hubs, museums & pending items', badge: 'Bonus stops', items: ['UNESCO Visitor Centre (Torre del Gombito)', '“Mura di Bergamo: il Museo” exhibition', 'Former Sant’Alessandro church / Sant’Alessandro in Colonna', 'San Domenico Fort (3c on UNESCO map)'] }
+          ]
+        }
+      };
+
+      // Stato applicativo
+      const state = {
+        lang: 'it',
+        origin: 'station',        // station | portanuova | fara | current
+        pace: 'adult',            // young | adult | family | senior
+        acc: 'standard',          // standard | stepfree
+        scope: 'full',            // full | alta
+        startTime: '09:30',
+        contrast: false,
+        zoneFilter: 'all',
+        accFilter: 'all',
+        search: '',
+        activeTab: 'itinerary',
+        completed: {},
+        checklist: {},
+        nearestStopId: null,      // usato solo quando origin === 'current' dopo GPS
+        audioRate: 1
+      };
+
+      let activeModalStop = null;
+      let toastTimer = null;
+      let audioFallbackTimer = null;
+      let panoOffsetX = 0;
+
+      // Utilità traduzione
+      const t = (key) => (I18N[state.lang] && I18N[state.lang][key] !== undefined ? I18N[state.lang][key] : key);
+
+      // Persistenza sicura (non blocca in iframe / sandbox)
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              ['lang','origin','pace','acc','scope','startTime','contrast'].forEach((k) => {
+                if (parsed[k] !== undefined) state[k] = parsed[k];
+              });
+              if (parsed.completed && typeof parsed.completed === 'object') state.completed = parsed.completed;
+              if (parsed.checklist && typeof parsed.checklist === 'object') state.checklist = parsed.checklist;
+            }
+          }
+        } catch (err) { /* ignore storage errors */ }
+
+        // Parametri URL opzionali (?lang=&origin=&pace=&acc=&scope=&start=)
+        try {
+          const p = new URLSearchParams(window.location.search);
+          if (['it','en'].includes(p.get('lang'))) state.lang = p.get('lang');
+          if (['station','portanuova','fara','current'].includes(p.get('origin'))) state.origin = p.get('origin');
+          if (['young','adult','family','senior'].includes(p.get('pace'))) state.pace = p.get('pace');
+          if (['standard','stepfree'].includes(p.get('acc'))) state.acc = p.get('acc');
+          if (['full','alta'].includes(p.get('scope'))) state.scope = p.get('scope');
+          if (/^\d{2}:\d{2}$/.test(p.get('start') || '')) state.startTime = p.get('start');
+        } catch (err) { /* ignore URL parsing errors */ }
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            lang: state.lang,
+            origin: state.origin,
+            pace: state.pace,
+            acc: state.acc,
+            scope: state.scope,
+            startTime: state.startTime,
+            contrast: state.contrast,
+            completed: state.completed,
+            checklist: state.checklist
+          }));
+        } catch (err) { /* ignore */ }
+      }
+
+      // Toast non bloccante (nessun alert/confirm)
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('is-hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('is-hidden'), 3000);
+      }
+
+      // Copia appunti compatibile con iFrame
+      function copyTextSafe(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? okMsg : text);
+        } catch (err) {
+          showToast(text);
+        }
+      }
+
+      // URL Google Maps: omette sempre "origin" così parte dalla posizione attuale dell'utente
+      function buildMapsUrl(stop, travelMode) {
+        const mode = travelMode === 'transit' ? 'transit' : 'walking';
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.mapsQuery)}&travelmode=${mode}`;
+      }
+
+      // Distanza Haversine (solo calcolo numerico locale per rilevare la tappa più vicina)
+      function haversineMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      // Helper per costruire una voce tappa della sequenza attiva
+      function mkStep(id, mode, minLow, minHigh, customNoteIt, customNoteEn, keySuffix, lunchAfter) {
+        const base = STOPS_DB[id];
+        return {
+          ...base,
+          id,
+          stepKey: keySuffix ? `${id}_${keySuffix}` : id,
+          mode,           // 'start' | 'walk' | 'transit' | 'adjacent'
+          minLow,
+          minHigh,
+          customNoteIt: customNoteIt || null,
+          customNoteEn: customNoteEn || null,
+          lunchAfter: Boolean(lunchAfter)
+        };
+      }
+
+      // Costruzione fedele dell'itinerario per ogni combinazione (A, A2, B1, B2, Step-Free, Posizione attuale)
+      function buildRawRouteSequence() {
+        const { origin, acc, scope } = state;
+
+        // 1. MODALITÀ STEP-FREE (esclude A4 Porta del Soccorso, A5 Polveriera, A13 Rocca)
+        if (acc === 'stepfree') {
+          let seq = [];
+          if (origin === 'station') {
+            seq.push(mkStep('A1_ST', 'start', 0, 0, 'Bus ATB Linea 1 dotato di pedana verso Largo Colle Aperto.', 'Ramp-equipped ATB Bus Line 1 toward Largo Colle Aperto.'));
+            seq.push(mkStep('A2', 'transit', 15, 20));
+          } else if (origin === 'portanuova') {
+            seq.push(mkStep('A1_PN', 'start', 0, 0, 'Bus ATB Linea 1 dotato di pedana verso Largo Colle Aperto.', 'Ramp-equipped ATB Bus Line 1 toward Largo Colle Aperto.'));
+            seq.push(mkStep('A2', 'transit', 15, 20));
+          } else if (origin === 'fara') {
+            seq.push(mkStep('FARA', 'start', 0, 0, 'Verificare in loco il percorso con ascensore verso l’esterno e salire con ATB Linea 1 da Porta Sant’Agostino.', 'Verify elevator exit route on site and board ATB Bus Line 1 at Porta Sant’Agostino.'));
+            seq.push(mkStep('A15', 'walk', 3, 4, 'Tratto breve verso fermata bus ATB Linea 1.', 'Short step to ATB Bus Line 1 stop.', 'sf_start'));
+            seq.push(mkStep('A2', 'transit', 10, 14, 'Salita a Colle Aperto con bus ATB Linea 1 dotato di pedana.', 'Ride to Colle Aperto via ramp-equipped ATB Bus Line 1.'));
+          } else {
+            // Posizione attuale: MAI Stazione né Porta Nuova
+            seq.push(mkStep('A2', 'start', 0, 0, 'Punto di ingresso step-free consigliato partendo dalla tua posizione (raggiungibile con ATB Linea 1 o direttamente).', 'Recommended step-free entry from your current location (via ATB Line 1 or directly).'));
+          }
+
+          seq.push(
+            mkStep('A6', 'walk', 2, 3, 'Accessibile in piano via Piazza della Cittadella evitando la scaletta.', 'Flat access via Piazza della Cittadella avoiding the steps.'),
+            mkStep('A7', 'walk', 2, 2),
+            mkStep('A8', 'adjacent', 1, 1),
+            mkStep('A9', 'walk', 6, 8),
+            mkStep('A10', 'walk', 1, 2),
+            mkStep('A11', 'walk', 2, 3),
+            mkStep('A12', 'walk', 3, 4, 'Affaccio panoramico completo su Città Bassa senza barriere. Pausa pranzo consigliata.', 'Barrier-free panoramic overlook of Lower Town. Recommended lunch stop.', '', true),
+            mkStep('A15', 'transit', 12, 15, 'Arrivo tramite Viale delle Mura o bus ATB all’area riqualificata senza barriere.', 'Arrival via Viale delle Mura or ATB bus to the restored step-free area.', 'sf_end'),
+            mkStep('A16', 'walk', 3, 5, 'Vista esterna del baluardo e della Cannoniera San Michele.', 'Exterior view of the bastion and San Michele cannon vault.')
+          );
+
+          if (scope === 'full') {
+            seq.push(
+              mkStep('A17', 'transit', 12, 15, 'Discesa comoda con bus ATB verso Città Bassa / Parco Suardi.', 'Comfortable descent by ATB bus toward Lower Town / Parco Suardi.'),
+              mkStep('A18', 'walk', 10, 15, 'Chiusura in piano lungo le Muraine (senza obbligo di passare dalla Stazione).', 'Flat finish along the Muraine line (no detour to the Station required).')
+            );
+          }
+
+          // Se GPS rilevato in modalità posizione attuale, ruota o sposta in testa la tappa più vicina
+          return applyNearestStartIfCurrent(seq);
+        }
+
+        // 2. OPZIONE B — PARKING FARA (Standard)
+        if (origin === 'fara') {
+          if (scope === 'full') {
+            // B1 — Giro completo ad anello (evita doppie salite a fine giornata)
+            return [
+              mkStep('FARA', 'start', 0, 0),
+              mkStep('A15', 'walk', 3, 4, 'Discesa iniziale verso Città Bassa (alternativa: bus da Porta Sant’Agostino).', 'Initial descent to Lower Town (alternative: bus from Porta Sant’Agostino).', 'b1_out'),
+              mkStep('A17', 'walk', 11, 14),
+              mkStep('A18', 'walk', 10, 15, 'Sosta caffè o servizi in zona Porta Nuova prima di risalire con ATB Linea 1.', 'Optional coffee/restroom break near Porta Nuova before taking ATB Line 1.'),
+              mkStep('A2', 'transit', 15, 20, 'Risalita unica con bus ATB Linea 1 da Porta Nuova a Largo Colle Aperto.', 'Single uphill ride on ATB Bus Line 1 from Porta Nuova to Largo Colle Aperto.'),
+              mkStep('A3', 'transit', 10, 15),
+              mkStep('A4', 'walk', 10, 15),
+              mkStep('A5', 'walk', 5, 10),
+              mkStep('A6', 'walk', 3, 5),
+              mkStep('A7', 'walk', 2, 2),
+              mkStep('A8', 'adjacent', 1, 1),
+              mkStep('A9', 'walk', 6, 8),
+              mkStep('A10', 'walk', 1, 2),
+              mkStep('A11', 'walk', 2, 3),
+              mkStep('A12', 'walk', 3, 4, null, null, '', true),
+              mkStep('A13', 'walk', 10, 12),
+              mkStep('A14', 'walk', 8, 10),
+              mkStep('A15', 'walk', 10, 12, null, null, 'b1_ret'),
+              mkStep('A16', 'walk', 2, 3),
+              mkStep('FARA', 'walk', 3, 4, 'Rientro diretto al parcheggio in leggera discesa finale.', 'Direct downhill return right back to the car park.', 'b1_end')
+            ];
+          }
+          // B2 — Giro compatto (solo Città Alta)
+          return [
+            mkStep('FARA', 'start', 0, 0),
+            mkStep('A16', 'walk', 2, 3),
+            mkStep('A15', 'walk', 2, 3),
+            mkStep('A14', 'walk', 10, 12),
+            mkStep('A13', 'walk', 10, 12, 'Eventuale deviazione pranzo in Piazza Vecchia / Via Colleoni.', 'Optional lunch detour to Piazza Vecchia / Via Colleoni.', '', true),
+            mkStep('A12', 'walk', 8, 10),
+            mkStep('A11', 'walk', 4, 6),
+            mkStep('A10', 'walk', 2, 3),
+            mkStep('A9', 'walk', 2, 3),
+            mkStep('A8', 'walk', 6, 8),
+            mkStep('A7', 'walk', 1, 2),
+            mkStep('A6', 'walk', 2, 2),
+            mkStep('A5', 'walk', 3, 5),
+            mkStep('A4', 'walk', 5, 10),
+            mkStep('A3', 'transit', 10, 15, 'Rientro a piedi verso Colle Aperto e Funicolare di San Vigilio (A/R ~20 min incl. attesa).', 'Walk back to Colle Aperto and San Vigilio Funicular (~20 min round trip incl. wait).'),
+            mkStep('A2', 'transit', 10, 15),
+            mkStep('FARA', 'walk', 15, 20, 'Rientro su Viale delle Mura in piano/discesa oppure con bus ATB Linea 1 fino a Porta Sant’Agostino (~10 min).', 'Return flat/downhill on Viale delle Mura or via ATB Bus Line 1 to Porta Sant’Agostino (~10 min).', 'b2_end')
+          ];
+        }
+
+        // 3. OPZIONE C — POSIZIONE ATTUALE (MAI Stazione né Porta Nuova)
+        if (origin === 'current') {
+          let seq;
+          if (scope === 'alta') {
+            seq = [
+              mkStep('A2', 'start', 0, 0),
+              mkStep('A3', 'transit', 10, 15),
+              mkStep('A4', 'walk', 10, 15),
+              mkStep('A5', 'walk', 5, 10),
+              mkStep('A6', 'walk', 3, 5),
+              mkStep('A7', 'walk', 2, 2),
+              mkStep('A8', 'adjacent', 1, 1),
+              mkStep('A9', 'walk', 6, 8),
+              mkStep('A10', 'walk', 1, 2),
+              mkStep('A11', 'walk', 2, 3),
+              mkStep('A12', 'walk', 3, 4, null, null, '', true),
+              mkStep('A13', 'walk', 10, 12),
+              mkStep('A14', 'walk', 8, 10),
+              mkStep('A15', 'walk', 10, 12),
+              mkStep('A16', 'walk', 2, 3)
+            ];
+          } else {
+            // Anello completo partendo direttamente dalle Mura (Porta Sant'Alessandro) senza passare da Stazione/Porta Nuova
+            seq = [
+              mkStep('A8', 'start', 0, 0, 'Punto di attacco diretto su Viale delle Mura partendo dalla tua posizione attuale (nessun passaggio da Stazione o Porta Nuova).', 'Direct starting point on Viale delle Mura from your current location (skips Station and Porta Nuova).'),
+              mkStep('A9', 'walk', 6, 8),
+              mkStep('A10', 'walk', 1, 2),
+              mkStep('A11', 'walk', 2, 3),
+              mkStep('A12', 'walk', 3, 4, null, null, '', true),
+              mkStep('A13', 'walk', 10, 12),
+              mkStep('A14', 'walk', 8, 10),
+              mkStep('A15', 'walk', 10, 12),
+              mkStep('A16', 'walk', 2, 3),
+              mkStep('A17', 'walk', 12, 15),
+              mkStep('A18', 'walk', 10, 15, 'Chiusura tratto Muraine in Città Bassa (senza obbligo di passare dalla Stazione).', 'Lower Town Muraine finish (no detour to the Station required).'),
+              mkStep('A2', 'transit', 15, 20, 'Risalita a Largo Colle Aperto con bus ATB Linea 1.', 'Ride back up to Largo Colle Aperto on ATB Bus Line 1.'),
+              mkStep('A3', 'transit', 10, 15),
+              mkStep('A4', 'walk', 10, 15),
+              mkStep('A5', 'walk', 5, 10),
+              mkStep('A6', 'walk', 3, 5),
+              mkStep('A7', 'walk', 2, 2)
+            ];
+          }
+          return applyNearestStartIfCurrent(seq);
+        }
+
+        // 4. OPZIONE A (Stazione) / A2 (Porta Nuova) — Standard
+        const startStep = origin === 'portanuova'
+          ? mkStep('A1_PN', 'start', 0, 0)
+          : mkStep('A1_ST', 'start', 0, 0);
+
+        const seq = [
+          startStep,
+          mkStep('A2', 'transit', 15, 20),
+          mkStep('A3', 'transit', 10, 15),
+          mkStep('A4', 'walk', 10, 15),
+          mkStep('A5', 'walk', 5, 10),
+          mkStep('A6', 'walk', 3, 5),
+          mkStep('A7', 'walk', 2, 2),
+          mkStep('A8', 'adjacent', 1, 1),
+          mkStep('A9', 'walk', 6, 8),
+          mkStep('A10', 'walk', 1, 2),
+          mkStep('A11', 'walk', 2, 3),
+          mkStep('A12', 'walk', 3, 4, null, null, '', true),
+          mkStep('A13', 'walk', 10, 12),
+          mkStep('A14', 'walk', 8, 10),
+          mkStep('A15', 'walk', 10, 12),
+          mkStep('A16', 'walk', 2, 3)
+        ];
+
+        if (scope === 'full') {
+          seq.push(
+            mkStep('A17', 'walk', 12, 15),
+            mkStep('A18', 'walk', 10, 15)
+          );
+        }
+        return seq;
+      }
+
+      // Ruota la sequenza quando è attiva la posizione attuale e il GPS ha rilevato una tappa
+      function applyNearestStartIfCurrent(seq) {
+        if (state.origin !== 'current' || !state.nearestStopId) return seq;
+        const idx = seq.findIndex((s) => s.id === state.nearestStopId);
+        if (idx <= 0) return seq;
+        const rotated = seq.slice(idx).concat(seq.slice(0, idx));
+        rotated[0] = { ...rotated[0], mode: 'start', minLow: 0, minHigh: 0 };
+        return rotated;
+      }
+
+      // Calcola orari progressivi e minuti cammino/mezzi
+      function computeSchedule(rawStops) {
+        const paceCfg = PACE_CONFIG[state.pace];
+        const parts = (state.startTime || '09:30').split(':').map(Number);
+        let clock = (Number.isFinite(parts[0]) ? parts[0] : 9) * 60 + (Number.isFinite(parts[1]) ? parts[1] : 30);
+        let walkLow = 0, walkHigh = 0, transitLow = 0, transitHigh = 0;
+
+        const fmtClock = (totalMin) => {
+          const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+          return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+        };
+
+        const items = rawStops.map((s, idx) => {
+          let durLow = s.minLow;
+          let durHigh = s.minHigh;
+          if (s.mode === 'walk') {
+            durLow = Math.max(1, Math.round(s.minLow * paceCfg.mult));
+            durHigh = Math.max(durLow, Math.round(s.minHigh * paceCfg.mult));
+            walkLow += durLow;
+            walkHigh += durHigh;
+          } else if (s.mode === 'transit') {
+            transitLow += durLow;
+            transitHigh += durHigh;
+          }
+
+          const avgMove = (durLow + durHigh) / 2;
+          if (idx > 0) clock += avgMove;
+          const arrivalStr = fmtClock(clock);
+
+          // Sosta breve per la tappa
+          if (s.mode !== 'start') clock += paceCfg.stopMin;
+          const lunchClockStr = s.lunchAfter ? `${fmtClock(clock)}–${fmtClock(clock + paceCfg.lunchMin)}` : null;
+          if (s.lunchAfter) clock += paceCfg.lunchMin;
+
+          return {
+            ...s,
+            order: idx + 1,
+            durLow,
+            durHigh,
+            arrivalStr,
+            lunchClockStr
+          };
+        });
+
+        return {
+          items,
+          walkLow,
+          walkHigh,
+          transitLow,
+          transitHigh,
+          startStr: fmtClock((Number.isFinite(parts[0]) ? parts[0] : 9) * 60 + (Number.isFinite(parts[1]) ? parts[1] : 30)),
+          endStr: fmtClock(clock),
+          endMinutes: clock
+        };
+      }
+
+      // Chiave matrice ufficiale
+      function getActiveMatrixKey() {
+        if (state.origin === 'station') return 'station';
+        if (state.origin === 'portanuova') return 'portanuova';
+        if (state.origin === 'fara') return state.scope === 'alta' ? 'fara_alta' : 'fara_full';
+        return null;
+      }
+
+      // Codice badge variante
+      function getVariantMeta() {
+        if (state.acc === 'stepfree') {
+          return {
+            code: 'STEP-FREE',
+            it: 'Percorso accessibile a tutti (Step-Free)',
+            en: 'Step-Free accessible route'
+          };
+        }
+        if (state.origin === 'station') {
+          return {
+            code: state.scope === 'alta' ? 'A · ALTA' : 'A',
+            it: state.scope === 'alta' ? 'Opzione A — Da Stazione (solo Città Alta)' : 'Opzione A — Da Stazione (giro completo)',
+            en: state.scope === 'alta' ? 'Option A — From Station (Upper Town only)' : 'Option A — From Station (full loop)'
+          };
+        }
+        if (state.origin === 'portanuova') {
+          return {
+            code: state.scope === 'alta' ? 'A2 · ALTA' : 'A2',
+            it: state.scope === 'alta' ? 'Opzione A2 — Da Porta Nuova (solo Città Alta)' : 'Opzione A2 — Da Porta Nuova (giro completo)',
+            en: state.scope === 'alta' ? 'Option A2 — From Porta Nuova (Upper Town only)' : 'Option A2 — From Porta Nuova (full loop)'
+          };
+        }
+        if (state.origin === 'fara') {
+          return {
+            code: state.scope === 'alta' ? 'B2' : 'B1',
+            it: state.scope === 'alta' ? 'Opzione B2 — Da Parking Fara (solo Città Alta)' : 'Opzione B1 — Da Parking Fara (anello completo)',
+            en: state.scope === 'alta' ? 'Option B2 — From Parking Fara (Upper Town only)' : 'Option B1 — From Parking Fara (full loop)'
+          };
+        }
+        return {
+          code: 'GPS',
+          it: state.scope === 'alta' ? 'Da posizione attuale (solo Città Alta)' : 'Da posizione attuale (anello completo)',
+          en: state.scope === 'alta' ? 'From current location (Upper Town only)' : 'From current location (full loop)'
+        };
+      }
+
+      // Badge HTML accessibilità
+      function accBadge(acc) {
+        if (acc === 'green') return { cls: 'badge-green', txt: state.lang === 'en' ? '🟢 Step-free' : '🟢 Accessibile' };
+        if (acc === 'yellow') return { cls: 'badge-yellow', txt: state.lang === 'en' ? '🟡 Caution' : '🟡 Attenzione' };
+        return { cls: 'badge-red', txt: state.lang === 'en' ? '🔴 Non step-free' : '🔴 Non step-free' };
+      }
+
+      // Generazione codice QR SVG deterministico (nessuna libreria esterna)
+      function buildQrSvg(text) {
+        const size = 21;
+        const grid = Array.from({ length: size }, () => Array(size).fill(false));
+
+        const drawFinder = (r0, c0) => {
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 7; c++) {
+              const border = r === 0 || r === 6 || c === 0 || c === 6;
+              const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[r0 + r][c0 + c] = border || inner;
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 8; i < size - 8; i++) {
+          grid[6][i] = i % 2 === 0;
+          grid[i][6] = i % 2 === 0;
+        }
+
+        // Hash deterministico sulla stringa URL
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const inTopLeft = r < 8 && c < 8;
+            const inTopRight = r < 8 && c >= size - 8;
+            const inBottomLeft = r >= size - 8 && c < 8;
+            if (inTopLeft || inTopRight || inBottomLeft || r === 6 || c === 6) continue;
+            h ^= (r * 31 + c * 17) >>> 0;
+            h = Math.imul(h ^ (h >>> 13), 1597334677) >>> 0;
+            grid[r][c] = (h & 1) === 1;
+          }
+        }
+
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c]) rects += `<rect x="${c + 1}" y="${r + 1}" width="1" height="1" fill="#111827"/>`;
+          }
+        }
+        return `<svg viewBox="0 0 ${size + 2} ${size + 2}" class="w-full h-full" aria-label="QR Code">${rects}</svg>`;
+      }
+
+      // Costruzione panorama SVG stilizzato per anteprima 360°
+      function buildPanoramaHtml(theme) {
+        const palettes = {
+          soccorso: { sky1: '#1d4d42', sky2: '#9ec5ab', hill: '#243c32', wall: '#b89f7d', label: 'Porta del Soccorso' },
+          botanico: { sky1: '#1b5e50', sky2: '#c9e4c5', hill: '#2e593e', wall: '#d8c3a5', label: 'Orto Botanico' },
+          rocca:    { sky1: '#1e3a5f', sky2: '#e7c899', hill: '#2f4538', wall: '#a88462', label: 'Rocca di Bergamo' },
+          vigilio:  { sky1: '#1f4e78', sky2: '#b8d8ee', hill: '#375548', wall: '#9f8769', label: 'San Vigilio' },
+          giacomo:  { sky1: '#1a495c', sky2: '#f0d8b0', hill: '#2e483c', wall: '#e8dec8', label: 'Porta San Giacomo' },
+          plaza:    { sky1: '#2d4659', sky2: '#eadbc0', hill: '#3e5445', wall: '#d2be9d', label: 'Città Alta' },
+          urban:    { sky1: '#253c4c', sky2: '#cfdce6', hill: '#3a5948', wall: '#c7b8a3', label: 'Città Bassa' },
+          walls:    { sky1: '#134239', sky2: '#d5e5d8', hill: '#2b4d3e', wall: '#cdb693', label: 'Mura Venete' }
+        };
+        const p = palettes[theme] || palettes.walls;
+        const makeTile = (offsetLabel) => `
+          <svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice" class="w-1/2 h-full shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky-${theme}-${offsetLabel}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.sky1}"/>
+                <stop offset="100%" stop-color="${p.sky2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="180" fill="url(#sky-${theme}-${offsetLabel})"/>
+            <path d="M0 115 Q90 65 180 105 T370 85 T560 110 L600 100 L600 180 L0 180 Z" fill="${p.hill}" opacity="0.55"/>
+            <path d="M0 132 L80 124 L170 118 L240 128 L330 112 L430 124 L520 115 L600 126 L600 180 L0 180 Z" fill="${p.hill}"/>
+            <path d="M0 144 L600 144 L600 180 L0 180 Z" fill="${p.wall}"/>
+            <path d="M0 144 L600 144" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+            <g fill="${p.wall}" stroke="#142126" stroke-opacity="0.18">
+              <rect x="135" y="108" width="46" height="38" rx="2"/>
+              <path d="M148 146 v-16 a10 10 0 0 1 20 0 v16" fill="${p.hill}" opacity="0.7"/>
+              <rect x="370" y="96" width="22" height="50" rx="1"/>
+              <rect x="366" y="90" width="30" height="8" rx="1"/>
+              <rect x="440" y="118" width="84" height="28" rx="2"/>
+            </g>
+            <circle cx="515" cy="46" r="14" fill="#fff7d6" opacity="0.7"/>
+            <text x="16" y="24" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#ffffff" opacity="0.8">${offsetLabel}° · ${p.label}</text>
+          </svg>
+        `;
+        return makeTile('0') + makeTile('180');
+      }
+
+      // Render selettori Fase 1 e stato attivo
+      function renderSelectors() {
+        document.documentElement.classList.toggle('high-contrast', state.contrast);
+        document.getElementById('txt-contrast-btn').textContent = state.contrast ? t('contrastOn') : t('contrastBtn');
+        document.getElementById('contrast-btn').setAttribute('aria-pressed', String(state.contrast));
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.dataset.lang === state.lang;
+          btn.style.background = active ? 'var(--accent)' : 'transparent';
+          btn.style.color = active ? (state.contrast ? '#000000' : '#ffffff') : 'var(--ink-muted)';
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        document.querySelectorAll('[data-origin]').forEach((b) => {
+          const active = b.dataset.origin === state.origin;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.querySelectorAll('[data-pace]').forEach((b) => {
+          const active = b.dataset.pace === state.pace;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.querySelectorAll('[data-acc]').forEach((b) => {
+          const active = b.dataset.acc === state.acc;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.querySelectorAll('[data-scope]').forEach((b) => {
+          const active = b.dataset.scope === state.scope;
+          b.classList.toggle('is-selected', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        document.querySelectorAll('[data-zone]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.zone === state.zoneFilter);
+        });
+        document.querySelectorAll('[data-accfilter]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.accfilter === state.accFilter);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.tab === state.activeTab);
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `tab-${state.activeTab}`);
+        });
+
+        document.querySelectorAll('.rate-btn').forEach((b) => {
+          b.classList.toggle('is-selected', Number(b.dataset.rate) === state.audioRate);
+        });
+
+        const stInput = document.getElementById('start-time-input');
+        if (stInput && stInput.value !== state.startTime) stInput.value = state.startTime;
+      }
+
+      // Applicazione traduzioni statiche
+      function applyTranslations() {
+        document.documentElement.lang = state.lang;
+        const map = {
+          'txt-brand-sub': 'brandSub', 'txt-share-btn': 'shareBtn', 'txt-print-btn': 'printBtn',
+          'txt-hero-badge': 'heroBadge', 'txt-hero-title': 'heroTitle', 'txt-hero-desc': 'heroDesc',
+          'txt-preset-family': 'presetFamily', 'txt-preset-young': 'presetYoung', 'txt-preset-car': 'presetCar', 'txt-preset-senior': 'presetSenior',
+          'txt-phase1-title': 'phase1Title', 'txt-phase1-sub': 'phase1Sub', 'txt-reset-progress': 'resetProgress',
+          'txt-lbl-origin': 'lblOrigin', 'txt-gps-btn': 'gpsBtn',
+          'txt-orig-station': 'origStation', 'txt-orig-station-sub': 'origStationSub',
+          'txt-orig-pn': 'origPn', 'txt-orig-pn-sub': 'origPnSub',
+          'txt-orig-fara': 'origFara', 'txt-orig-fara-sub': 'origFaraSub',
+          'txt-orig-current': 'origCurrent', 'txt-orig-current-sub': 'origCurrentSub',
+          'txt-lbl-pace': 'lblPace', 'txt-pace-young': 'paceYoung', 'txt-pace-adult': 'paceAdult',
+          'txt-pace-family': 'paceFamily', 'txt-pace-family-sub': 'paceFamilySub',
+          'txt-pace-senior': 'paceSenior', 'txt-pace-senior-sub': 'paceSeniorSub',
+          'txt-lbl-acc': 'lblAcc', 'txt-acc-std': 'accStd', 'txt-acc-std-sub': 'accStdSub',
+          'txt-acc-sf': 'accSf', 'txt-acc-sf-sub': 'accSfSub',
+          'txt-lbl-scope': 'lblScope', 'txt-scope-full': 'scopeFull', 'txt-scope-full-sub': 'scopeFullSub',
+          'txt-scope-alta': 'scopeAlta', 'txt-scope-alta-sub': 'scopeAltaSub',
+          'txt-start-time-lbl': 'startTimeLbl',
+          'txt-kpi-walk-lbl': 'kpiWalkLbl', 'txt-kpi-total-lbl': 'kpiTotalLbl',
+          'txt-kpi-clock-lbl': 'kpiClockLbl', 'txt-kpi-clock-sub': 'kpiClockSub',
+          'txt-kpi-prog-lbl': 'kpiProgLbl', 'txt-kpi-prog-sub': 'kpiProgSub',
+          'txt-tab-itinerary': 'tabItinerary', 'txt-tab-logistics': 'tabLogistics', 'txt-tab-checklist': 'tabChecklist',
+          'txt-tab-table': 'tabTable', 'txt-tab-atlas': 'tabAtlas',
+          'txt-first-stop-maps': 'firstStopMaps',
+          'txt-sf360-badge': 'sf360Badge', 'txt-sf360-title': 'sf360Title', 'txt-sf360-desc': 'sf360Desc',
+          'txt-zone-all': 'zoneAll', 'txt-zone-bassa': 'zoneBassa', 'txt-zone-alta': 'zoneAlta', 'txt-zone-vig': 'zoneVig',
+          'txt-accf-all': 'accfAll', 'txt-leg-green': 'legGreen', 'txt-leg-yellow': 'legYellow', 'txt-leg-red': 'legRed',
+          'txt-maps-note': 'mapsNote', 'txt-empty-title': 'emptyTitle', 'txt-clear-filters': 'clearFilters',
+          'txt-log-food-title': 'logFoodTitle', 'txt-log-gear-title': 'logGearTitle', 'txt-log-check-title': 'logCheckTitle', 'txt-log-exit-title': 'logExitTitle',
+          'txt-log-links-title': 'logLinksTitle', 'txt-log-links-sub': 'logLinksSub',
+          'txt-cl-title': 'clTitle', 'txt-cl-sub': 'clSub', 'txt-cl-reset': 'clReset',
+          'txt-tbl-title': 'tblTitle', 'txt-tbl-sub': 'tblSub',
+          'txt-th-profile': 'thProfile', 'txt-th-station': 'thStation', 'txt-th-pn': 'thPn', 'txt-th-fara-full': 'thFaraFull', 'txt-th-fara-alta': 'thFaraAlta',
+          'txt-atlas-title': 'atlasTitle', 'txt-atlas-sub': 'atlasSub',
+          'txt-modal-copy': 'modalCopy', 'txt-modal-audio-lbl': 'modalAudioLbl', 'txt-audio-play': 'audioPlay', 'txt-audio-stop': 'audioStop',
+          'txt-modal-pano-lbl': 'modalPanoLbl', 'txt-modal-maps': 'modalMaps',
+          'txt-footer-1': 'footer1', 'txt-footer-2': 'footer2'
+        };
+        Object.entries(map).forEach(([id, key]) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = t(key);
+        });
+
+        const searchEl = document.getElementById('search-input');
+        if (searchEl) searchEl.placeholder = t('searchPh');
+
+        // Liste statiche tradotte
+        document.getElementById('log-food-list').innerHTML = t('logFood').map((x) => `<li class="flex gap-2"><span class="shrink-0">•</span><span>${x}</span></li>`).join('');
+        document.getElementById('log-gear-list').innerHTML = t('logGear').map((x) => `<li class="flex gap-2"><span class="shrink-0">•</span><span>${x}</span></li>`).join('');
+        document.getElementById('log-check-list').innerHTML = t('logCheck').map((x) => `<li class="flex gap-2"><span class="shrink-0">•</span><span>${x}</span></li>`).join('');
+        document.getElementById('log-exit-list').innerHTML = t('logExit').map((x) => `<li class="flex gap-2"><span class="shrink-0">•</span><span>${x}</span></li>`).join('');
+      }
+
+      // Render Tabella tempi con highlight della cella attiva
+      function renderTimeMatrix() {
+        const tbody = document.getElementById('times-matrix-body');
+        if (!tbody) return;
+        const activeCol = state.acc === 'stepfree' ? null : getActiveMatrixKey();
+        const activeRow = state.acc === 'stepfree' ? null : state.pace;
+        const cols = ['station', 'portanuova', 'fara_full', 'fara_alta'];
+        const profiles = ['young', 'adult', 'family', 'senior'];
+
+        tbody.innerHTML = profiles.map((prof) => {
+          const name = t('profileNames')[prof];
+          const cells = cols.map((col) => {
+            const d = TIME_MATRIX[prof][col];
+            const isActive = prof === activeRow && col === activeCol;
+            return `<td class="p-3 align-top border-b ${isActive ? 'table-highlight-cell' : ''}" style="border-color:var(--border);">
+              <div class="font-semibold">${t('walkLblTbl')}: ${d.walk}</div>
+              <div class="text-[11px] ${isActive ? '' : 'muted'}">${t('totLblTbl')}: ${d.total}</div>
+            </td>`;
+          }).join('');
+          return `<tr>
+            <td class="p-3 font-extrabold align-top border-b" style="border-color:var(--border);">${name}</td>
+            ${cells}
+          </tr>`;
+        }).join('');
+
+        const sfNote = document.getElementById('txt-tbl-sf-note');
+        if (sfNote) {
+          sfNote.innerHTML = state.lang === 'en'
+            ? '♿ <strong>Step-Free profile:</strong> estimated full day <strong>~3.3–4.7 h</strong> (41–57 min flat/wheeled, 35–45 min transit/waits, 2–3 h breaks and exterior visits).'
+            : '♿ <strong>Profilo Step-Free:</strong> tempo totale giornata stimato <strong>~3,3–4,7 h</strong> (41–57 min su ruote/in piano, 35–45 min di mezzi/attese, 2–3 h di soste e visite esterne).';
+        }
+      }
+
+      // Render Checklist persistente
+      function renderChecklist() {
+        const box = document.getElementById('checklist-container');
+        if (!box) return;
+        const items = t('checklist');
+        let doneCount = 0;
+        box.innerHTML = items.map((item) => {
+          const checked = Boolean(state.checklist[item.id]);
+          if (checked) doneCount++;
+          return `
+            <label class="soft-surface rounded-2xl p-3.5 flex items-start gap-3 cursor-pointer hover:border-emerald-700 transition">
+              <input type="checkbox" data-cl="${item.id}" ${checked ? 'checked' : ''} class="mt-1 w-5 h-5 rounded accent-emerald-800 shrink-0">
+              <div class="space-y-0.5 min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider muted">${item.cat}</div>
+                <div class="text-xs sm:text-sm ${checked ? 'line-through muted' : 'font-medium'}">${item.text}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+        document.getElementById('cl-progress-badge').textContent = `${doneCount}/${items.length}`;
+      }
+
+      // Render Atlante UNESCO
+      function renderAtlas() {
+        const grid = document.getElementById('atlas-grid');
+        if (!grid) return;
+        grid.innerHTML = t('atlas').map((sec) => `
+          <div class="card rounded-3xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold">${sec.title}</h4>
+              <span class="badge-accent px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">${sec.badge}</span>
+            </div>
+            <ul class="space-y-2 text-xs sm:text-sm leading-relaxed">
+              ${sec.items.map((it) => `<li class="flex gap-2"><span class="shrink-0">•</span><span>${it}</span></li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+
+      // Render completo Itinerario + KPI + Pannello 360° Step-Free
+      function renderItineraryAndKPIs() {
+        const rawStops = buildRawRouteSequence();
+        const sched = computeSchedule(rawStops);
+        const paceCfg = PACE_CONFIG[state.pace];
+        const mKey = getActiveMatrixKey();
+        const vMeta = getVariantMeta();
+
+        // KPI tempi ufficiali coerenti con matrice
+        if (state.acc === 'stepfree') {
+          document.getElementById('kpi-walk-val').textContent = `${sched.walkLow}–${sched.walkHigh} min`;
+          document.getElementById('kpi-walk-sub').textContent = t('kpiStepFreeNote');
+          document.getElementById('kpi-total-val').textContent = '~3,3–4,7 h';
+          document.getElementById('kpi-total-sub').textContent = state.lang === 'en' ? '35–45 min transit · 2–3 h breaks' : '35–45 min mezzi · 2–3 h soste';
+        } else if (mKey && state.scope === 'full' && (state.origin === 'station' || state.origin === 'portanuova')) {
+          const ref = TIME_MATRIX[state.pace][mKey];
+          document.getElementById('kpi-walk-val').textContent = ref.walk;
+          document.getElementById('kpi-walk-sub').textContent = t('kpiOfficialNote');
+          document.getElementById('kpi-total-val').textContent = ref.total;
+          document.getElementById('kpi-total-sub').textContent = `${t('kpiBreaksPrefix')} ${state.lang === 'en' ? paceCfg.breakLabelEn : paceCfg.breakLabel}`;
+        } else if (mKey && state.origin === 'fara') {
+          const ref = TIME_MATRIX[state.pace][mKey];
+          document.getElementById('kpi-walk-val').textContent = ref.walk;
+          document.getElementById('kpi-walk-sub').textContent = t('kpiOfficialNote');
+          document.getElementById('kpi-total-val').textContent = ref.total;
+          document.getElementById('kpi-total-sub').textContent = `${t('kpiBreaksPrefix')} ${state.lang === 'en' ? paceCfg.breakLabelEn : paceCfg.breakLabel}`;
+        } else {
+          // Solo Città Alta da Stazione/PN oppure Posizione attuale: totale dinamico effettivo
+          const breakHoursLow = state.pace === 'young' ? 1.8 : state.pace === 'adult' ? 2.2 : 2.8;
+          const breakHoursHigh = state.pace === 'young' ? 2.4 : state.pace === 'adult' ? 3.2 : 3.8;
+          const totLow = ((sched.walkLow + sched.transitLow) / 60 + breakHoursLow).toFixed(1);
+          const totHigh = ((sched.walkHigh + sched.transitHigh) / 60 + breakHoursHigh).toFixed(1);
+          document.getElementById('kpi-walk-val').textContent = `${sched.walkLow}–${sched.walkHigh} min`;
+          document.getElementById('kpi-walk-sub').textContent = t('kpiComputedNote');
+          document.getElementById('kpi-total-val').textContent = `${state.lang === 'en' ? totLow : totLow.replace('.', ',')}–${state.lang === 'en' ? totHigh : totHigh.replace('.', ',')} h`;
+          document.getElementById('kpi-total-sub').textContent = `${sched.transitLow}–${sched.transitHigh} min ${state.lang === 'en' ? 'transit' : 'mezzi'}`;
+        }
+
+        document.getElementById('kpi-clock-val').textContent = `${sched.startStr} → ${sched.endStr}`;
+
+        // Progresso
+        const totalCount = sched.items.length;
+        const doneCount = sched.items.filter((s) => Boolean(state.completed[s.stepKey])).length;
+        document.getElementById('kpi-prog-val').textContent = `${doneCount}/${totalCount}`;
+        document.getElementById('kpi-prog-bar').style.width = totalCount ? `${Math.round((doneCount / totalCount) * 100)}%` : '0%';
+
+        // Avviso serale oltre le 18:30 (1110 min)
+        const warnBox = document.getElementById('evening-warning');
+        if (sched.endMinutes > 1110) {
+          warnBox.classList.remove('hidden');
+          document.getElementById('evening-warning-text').textContent = t('eveningWarn');
+        } else {
+          warnBox.classList.add('hidden');
+        }
+
+        // Sintesi percorso attivo
+        document.getElementById('route-variant-badge').textContent = vMeta.code;
+        document.getElementById('route-summary-title').textContent = state.lang === 'en' ? vMeta.en : vMeta.it;
+        const firstStop = sched.items[0];
+        const firstStopName = firstStop ? (firstStop[state.lang] || firstStop.it).title : '';
+        document.getElementById('route-summary-sub').textContent =
+          `${totalCount} ${state.lang === 'en' ? 'stops' : 'tappe'} · ${sched.transitLow}–${sched.transitHigh} min ${state.lang === 'en' ? 'transit/funicular' : 'mezzi/funicolare'}` +
+          (state.acc === 'stepfree' ? (state.lang === 'en' ? ' · + 3 digital 360° cards (Soccorso, Polveriera, Rocca)' : ' · + 3 schede digitali 360° (Soccorso, Polveriera, Rocca)') : '') +
+          (state.origin === 'current' && firstStopName ? ` · ${state.lang === 'en' ? 'First stop:' : 'Prima tappa:'} ${firstStopName}` : '');
+
+        const firstMapsBtn = document.getElementById('start-maps-link');
+        if (firstStop && firstMapsBtn) {
+          firstMapsBtn.href = buildMapsUrl(firstStop, firstStop.mode === 'transit' ? 'transit' : 'walking');
+        }
+
+        // Pannello schede 360° sostitutive in Step-Free
+        const sfPanel = document.getElementById('stepfree-360-panel');
+        const sfCards = document.getElementById('stepfree-360-cards');
+        if (state.acc === 'stepfree') {
+          sfPanel.classList.remove('hidden');
+          sfCards.innerHTML = ['A4', 'A5', 'A13'].map((id) => {
+            const s = STOPS_DB[id];
+            const txt = s[state.lang] || s.it;
+            return `
+              <div class="soft-surface rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="badge-red px-2 py-0.5 rounded-full text-[10px] font-extrabold">${s.code} · 360°</span>
+                    <span class="text-[11px] muted">${txt.zoneLbl}</span>
+                  </div>
+                  <div class="text-sm font-extrabold leading-snug">${txt.title}</div>
+                </div>
+                <button type="button" data-open-id="${id}" class="opt-btn px-3 py-2 rounded-xl text-xs font-bold w-full min-h-[40px]">${t('open360')}</button>
+              </div>
+            `;
+          }).join('');
+        } else {
+          sfPanel.classList.add('hidden');
+        }
+
+        // Applica filtri ricerca / zona / accessibilità
+        const q = state.search.trim().toLowerCase();
+        const filtered = sched.items.filter((s) => {
+          if (state.zoneFilter !== 'all' && s.zone !== state.zoneFilter) return false;
+          if (state.accFilter !== 'all' && s.acc !== state.accFilter) return false;
+          if (q) {
+            const txt = s[state.lang] || s.it;
+            const hay = `${s.code} ${txt.title} ${txt.zoneLbl} ${txt.note} ${(txt.tags || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const listEl = document.getElementById('stops-list');
+        const emptyEl = document.getElementById('stops-empty');
+
+        if (!filtered.length) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        listEl.innerHTML = filtered.map((s) => {
+          const txt = s[state.lang] || s.it;
+          const noteText = (state.lang === 'en' ? s.customNoteEn : s.customNoteIt) || txt.note;
+          const acc = accBadge(s.acc);
+          const done = Boolean(state.completed[s.stepKey]);
+          const mapsUrl = buildMapsUrl(s, s.mode === 'transit' ? 'transit' : 'walking');
+
+          let movePill = '';
+          if (s.mode === 'start') movePill = `🚩 ${t('modeStart')}`;
+          else if (s.mode === 'adjacent') movePill = `↔ ${t('modeAdj')} (~1 min)`;
+          else if (s.mode === 'transit') movePill = `🚌 ${t('modeTransit')} · ${s.durLow}–${s.durHigh} min`;
+          else movePill = `🚶 ${t('modeWalk')} · ${s.durLow === s.durHigh ? s.durLow : `${s.durLow}–${s.durHigh}`} min`;
+
+          const lunchHtml = s.lunchAfter ? `
+            <div class="sm:ml-14 mt-2.5 rounded-2xl p-3.5 border flex items-start gap-2.5" style="background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 40%,transparent);">
+              <span class="text-base shrink-0">🍝</span>
+              <div class="space-y-0.5 text-xs leading-relaxed">
+                <div class="font-extrabold">${t('lunchCardTitle')} ${s.lunchClockStr ? `· ${s.lunchClockStr}` : ''}</div>
+                <div class="muted">${t('lunchCardSub')}</div>
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <div class="timeline-item">
+              <article class="card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row gap-3.5 sm:gap-4 transition ${done ? 'opacity-75' : ''}">
+                <!-- Numero ordine + orario arrivo -->
+                <div class="flex sm:flex-col items-center sm:items-center gap-2.5 sm:gap-1.5 shrink-0 sm:w-12 z-10">
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-sm shrink-0" style="background:${done ? 'var(--ok-soft)' : 'var(--accent)'};color:${done ? 'var(--ok-ink)' : (state.contrast ? '#000000' : '#ffffff')};border:1px solid ${done ? 'var(--ok-border)' : 'transparent'};">
+                    ${done ? '✓' : s.order}
+                  </div>
+                  <div class="text-xs font-extrabold tabular-nums px-2 py-0.5 rounded-lg soft-surface">${s.arrivalStr}</div>
+                </div>
+
+                <!-- Contenuto tappa -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="badge-accent px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">${s.code}</span>
+                    <span class="${acc.cls} px-2.5 py-0.5 rounded-full text-[11px] font-bold">${acc.txt}</span>
+                    <span class="soft-surface px-2.5 py-0.5 rounded-full text-[11px] font-semibold">${movePill}</span>
+                    <span class="text-[11px] muted font-medium">· ${txt.zoneLbl}</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <h3 class="text-base sm:text-lg font-extrabold leading-snug ${done ? 'line-through muted' : ''}">${txt.title}</h3>
+                    <p class="text-xs sm:text-sm muted leading-relaxed">${noteText}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(txt.tags || []).map((tg) => `<span class="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wide soft-surface muted">${tg}</span>`).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                      <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="maps-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-extrabold min-h-[42px]">
+                        <span>🧭 ${t('mapsBtn')}</span>
+                      </a>
+                      <button type="button" data-open-step="${s.stepKey}" data-open-id="${s.id}" class="opt-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold min-h-[42px]">
+                        <span>📱 ${t('qrBtn')}</span>
+                      </button>
+                      <button type="button" data-done-key="${s.stepKey}" class="opt-btn ${done ? 'is-selected' : ''} inline-flex items-center justify-center px-3 py-2.5 rounded-xl text-xs font-bold min-h-[42px]">
+                        ${done ? t('markedDone') : t('markDone')}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+              ${lunchHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Aggiornamento totale UI
+      function renderAll() {
+        renderSelectors();
+        applyTranslations();
+        renderItineraryAndKPIs();
+        renderTimeMatrix();
+        renderChecklist();
+        renderAtlas();
+      }
+
+      // Apertura modal QR / Audio / 360°
+      function openStopModal(stopId, stepKey) {
+        const base = STOPS_DB[stopId];
+        if (!base) return;
+        stopAudio();
+        const txt = base[state.lang] || base.it;
+        const resolvedKey = stepKey || stopId;
+        activeModalStop = { ...base, id: stopId, stepKey: resolvedKey };
+
+        const acc = accBadge(base.acc);
+        document.getElementById('modal-code-badge').textContent = `QR ${base.code}`;
+        const accEl = document.getElementById('modal-acc-badge');
+        accEl.className = `${acc.cls} px-2.5 py-0.5 rounded-full text-xs font-extrabold`;
+        accEl.textContent = acc.txt;
+        document.getElementById('modal-title').textContent = txt.title;
+        document.getElementById('modal-zone').textContent = txt.zoneLbl;
+
+        const qrUrl = `${QR_BASE_URL}${base.code.toLowerCase()}?lang=${state.lang}`;
+        document.getElementById('modal-qr-svg').innerHTML = buildQrSvg(qrUrl);
+        document.getElementById('modal-qr-url').textContent = qrUrl;
+        document.getElementById('modal-subtitle-box').textContent = `${txt.title}. ${txt.note}`;
+
+        // Panorama 360°
+        panoOffsetX = 0;
+        const strip = document.getElementById('pano-strip');
+        strip.innerHTML = buildPanoramaHtml(base.panoTheme);
+        strip.style.transform = 'translateX(0px)';
+        document.getElementById('modal-pano-caption').textContent = `${txt.title} — ${t('panoDisclaimer')}`;
+
+        // Link Maps sempre dalla posizione attuale
+        document.getElementById('modal-maps-link').href = buildMapsUrl(base, base.id === 'A2' || base.id === 'A3' ? 'transit' : 'walking');
+
+        const done = Boolean(state.completed[resolvedKey]);
+        const doneBtn = document.getElementById('modal-toggle-done-btn');
+        doneBtn.textContent = done ? t('markedDone') : t('markDone');
+        doneBtn.classList.toggle('is-selected', done);
+
+        document.getElementById('qr-modal').classList.remove('hidden');
+      }
+
+      function closeStopModal() {
+        stopAudio();
+        document.getElementById('qr-modal').classList.add('hidden');
+        activeModalStop = null;
+      }
+
+      // Sintesi vocale sicura con fallback sottotitoli
+      function stopAudio() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (err) { /* ignore */ }
+        if (audioFallbackTimer) {
+          clearTimeout(audioFallbackTimer);
+          audioFallbackTimer = null;
+        }
+        const subBox = document.getElementById('modal-subtitle-box');
+        if (subBox) subBox.style.outline = 'none';
+      }
+
+      function playAudio() {
+        if (!activeModalStop) return;
+        stopAudio();
+        const txt = activeModalStop[state.lang] || activeModalStop.it;
+        const content = `${txt.title}. ${txt.note}`;
+        const subBox = document.getElementById('modal-subtitle-box');
+        if (subBox) subBox.style.outline = '2px solid var(--accent)';
+
+        try {
+          if ('speechSynthesis' in window) {
+            const utter = new SpeechSynthesisUtterance(content);
+            utter.lang = state.lang === 'en' ? 'en-US' : 'it-IT';
+            utter.rate = state.audioRate;
+            utter.onend = stopAudio;
+            utter.onerror = () => {
+              showToast(t('toastAudioFallback'));
+              audioFallbackTimer = setTimeout(stopAudio, 4500);
+            };
+            window.speechSynthesis.speak(utter);
+            return;
+          }
+        } catch (err) { /* fallback below */ }
+
+        showToast(t('toastAudioFallback'));
+        audioFallbackTimer = setTimeout(stopAudio, 4500);
+      }
+
+      // Geolocalizzazione GPS per partire dalla tappa più vicina (escludendo sempre Stazione e Porta Nuova)
+      function locateUserAndPickNearest() {
+        const noteEl = document.getElementById('gps-status-note');
+        state.origin = 'current';
+        noteEl.classList.remove('hidden');
+        noteEl.textContent = t('toastGpsSearching');
+        renderSelectors();
+
+        if (!('geolocation' in navigator)) {
+          state.nearestStopId = null;
+          noteEl.textContent = t('toastGpsDenied');
+          saveState();
+          renderAll();
+          showToast(t('toastGpsDenied'));
+          return;
+        }
+
+        try {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const { latitude, longitude } = pos.coords;
+              const candidates = buildRawRouteSequence().filter((s) => s.id !== 'A1_ST' && s.id !== 'A1_PN' && s.id !== 'FARA');
+              let best = null;
+              let bestDist = Infinity;
+              candidates.forEach((s) => {
+                const d = haversineMeters(latitude, longitude, s.lat, s.lng);
+                if (d < bestDist) {
+                  bestDist = d;
+                  best = s;
+                }
+              });
+              if (best) {
+                state.nearestStopId = best.id;
+                const stopName = (best[state.lang] || best.it).title;
+                const distLabel = bestDist >= 1000 ? `${(bestDist / 1000).toFixed(1)} km` : `${Math.round(bestDist)} m`;
+                const msg = `${t('toastGpsOk')} ${stopName} (${distLabel})`;
+                noteEl.textContent = `📍 ${msg}`;
+                showToast(msg);
+              }
+              saveState();
+              renderAll();
+            },
+            () => {
+              state.nearestStopId = null;
+              noteEl.textContent = t('toastGpsDenied');
+              saveState();
+              renderAll();
+              showToast(t('toastGpsDenied'));
+            },
+            { enableHighAccuracy: true, timeout: 7000, maximumAge: 60000 }
+          );
+        } catch (err) {
+          state.nearestStopId = null;
+          noteEl.textContent = t('toastGpsDenied');
+          saveState();
+          renderAll();
+        }
+      }
+
+      // Event listener con delegazione affidabile per tutti i clic
+      function bindEvents() {
+        document.addEventListener('click', (ev) => {
+          const langBtn = ev.target.closest('[data-lang]');
+          if (langBtn) {
+            state.lang = langBtn.dataset.lang;
+            saveState();
+            renderAll();
+            return;
+          }
+
+          const originBtn = ev.target.closest('[data-origin]');
+          if (originBtn) {
+            state.origin = originBtn.dataset.origin;
+            if (state.origin !== 'current') {
+              state.nearestStopId = null;
+              const n = document.getElementById('gps-status-note');
+              if (n) n.classList.add('hidden');
+            }
+            saveState();
+            renderAll();
+            return;
+          }
+
+          const paceBtn = ev.target.closest('[data-pace]');
+          if (paceBtn) {
+            state.pace = paceBtn.dataset.pace;
+            saveState();
+            renderAll();
+            return;
+          }
+
+          const accBtn = ev.target.closest('[data-acc]');
+          if (accBtn) {
+            state.acc = accBtn.dataset.acc;
+            saveState();
+            renderAll();
+            return;
+          }
+
+          const scopeBtn = ev.target.closest('[data-scope]');
+          if (scopeBtn) {
+            state.scope = scopeBtn.dataset.scope;
+            saveState();
+            renderAll();
+            return;
+          }
+
+          const presetBtn = ev.target.closest('[data-preset]');
+          if (presetBtn) {
+            const p = presetBtn.dataset.preset;
+            state.nearestStopId = null;
+            if (p === 'family-sf') { state.origin = 'portanuova'; state.pace = 'family'; state.acc = 'stepfree'; state.scope = 'full'; state.startTime = '10:00'; }
+            else if (p === 'young-full') { state.origin = 'station'; state.pace = 'young'; state.acc = 'standard'; state.scope = 'full'; state.startTime = '09:00'; }
+            else if (p === 'car-alta') { state.origin = 'fara'; state.pace = 'adult'; state.acc = 'standard'; state.scope = 'alta'; state.startTime = '10:30'; }
+            else if (p === 'senior-calm') { state.origin = 'portanuova'; state.pace = 'senior'; state.acc = 'stepfree'; state.scope = 'alta'; state.startTime = '09:45'; }
+            state.activeTab = 'itinerary';
+            saveState();
+            renderAll();
+            return;
+          }
+
+          const tabBtn = ev.target.closest('[data-tab]');
+          if (tabBtn) {
+            state.activeTab = tabBtn.dataset.tab;
+            renderSelectors();
+            return;
+          }
+
+          const zoneBtn = ev.target.closest('[data-zone]');
+          if (zoneBtn) {
+            state.zoneFilter = zoneBtn.dataset.zone;
+            renderSelectors();
+            renderItineraryAndKPIs();
+            return;
+          }
+
+          const accfBtn = ev.target.closest('[data-accfilter]');
+          if (accfBtn) {
+            state.accFilter = accfBtn.dataset.accfilter;
+            renderSelectors();
+            renderItineraryAndKPIs();
+            return;
+          }
+
+          const doneBtn = ev.target.closest('[data-done-key]');
+          if (doneBtn) {
+            const key = doneBtn.dataset.doneKey;
+            state.completed[key] = !state.completed[key];
+            saveState();
+            renderItineraryAndKPIs();
+            return;
+          }
+
+          const openBtn = ev.target.closest('[data-open-id]');
+          if (openBtn) {
+            openStopModal(openBtn.dataset.openId, openBtn.dataset.openStep);
+            return;
+          }
+
+          const rateBtn = ev.target.closest('[data-rate]');
+          if (rateBtn) {
+            state.audioRate = Number(rateBtn.dataset.rate) || 1;
+            renderSelectors();
+            return;
+          }
+        });
+
+        // Checklist change
+        document.addEventListener('change', (ev) => {
+          const cl = ev.target.closest('[data-cl]');
+          if (cl) {
+            state.checklist[cl.dataset.cl] = cl.checked;
+            saveState();
+            renderChecklist();
+          }
+        });
+
+        // Controlli diretti
+        document.getElementById('search-input').addEventListener('input', (ev) => {
+          state.search = ev.target.value;
+          renderItineraryAndKPIs();
+        });
+        document.getElementById('start-time-input').addEventListener('input', (ev) => {
+          if (/^\d{2}:\d{2}$/.test(ev.target.value)) {
+            state.startTime = ev.target.value;
+            saveState();
+            renderItineraryAndKPIs();
+          }
+        });
+        document.getElementById('contrast-btn').addEventListener('click', () => {
+          state.contrast = !state.contrast;
+          saveState();
+          renderSelectors();
+        });
+        document.getElementById('share-btn').addEventListener('click', () => {
+          const base = window.location.href.split('?')[0].split('#')[0];
+          const url = `${base}?lang=${state.lang}&origin=${state.origin}&pace=${state.pace}&acc=${state.acc}&scope=${state.scope}&start=${state.startTime}`;
+          copyTextSafe(url, t('toastShareOk'));
+        });
+        document.getElementById('print-btn').addEventListener('click', () => {
+          state.activeTab = 'itinerary';
+          renderSelectors();
+          window.print();
+        });
+        document.getElementById('gps-locate-btn').addEventListener('click', locateUserAndPickNearest);
+        document.getElementById('reset-progress-btn').addEventListener('click', () => {
+          state.completed = {};
+          saveState();
+          renderItineraryAndKPIs();
+          showToast(t('toastResetDone'));
+        });
+        document.getElementById('clear-filters-btn').addEventListener('click', () => {
+          state.search = '';
+          state.zoneFilter = 'all';
+          state.accFilter = 'all';
+          document.getElementById('search-input').value = '';
+          renderSelectors();
+          renderItineraryAndKPIs();
+        });
+        document.getElementById('cl-reset-btn').addEventListener('click', () => {
+          state.checklist = {};
+          saveState();
+          renderChecklist();
+        });
+
+        // Modal controls
+        document.getElementById('modal-close-btn').addEventListener('click', closeStopModal);
+        document.getElementById('qr-modal').addEventListener('click', (ev) => {
+          if (ev.target.id === 'qr-modal') closeStopModal();
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && !document.getElementById('qr-modal').classList.contains('hidden')) {
+            closeStopModal();
+          }
+        });
+        document.getElementById('modal-copy-qr').addEventListener('click', () => {
+          const url = document.getElementById('modal-qr-url').textContent;
+          copyTextSafe(url, t('toastQrCopy'));
+        });
+        document.getElementById('audio-play-btn').addEventListener('click', playAudio);
+        document.getElementById('audio-stop-btn').addEventListener('click', stopAudio);
+        document.getElementById('modal-toggle-done-btn').addEventListener('click', () => {
+          if (!activeModalStop) return;
+          const k = activeModalStop.stepKey;
+          state.completed[k] = !state.completed[k];
+          saveState();
+          const done = Boolean(state.completed[k]);
+          const btn = document.getElementById('modal-toggle-done-btn');
+          btn.textContent = done ? t('markedDone') : t('markDone');
+          btn.classList.toggle('is-selected', done);
+          renderItineraryAndKPIs();
+        });
+
+        // Drag / Swipe sul panorama 360°
+        const viewport = document.getElementById('pano-viewport');
+        const strip = document.getElementById('pano-strip');
+        let dragging = false;
+        let dragStartX = 0;
+        let startOffset = 0;
+
+        const clampOffset = (val) => {
+          const maxShift = Math.max(0, viewport.clientWidth);
+          return Math.min(0, Math.max(-maxShift, val));
+        };
+
+        viewport.addEventListener('mousedown', (ev) => {
+          dragging = true;
+          dragStartX = ev.clientX;
+          startOffset = panoOffsetX;
+        });
+        window.addEventListener('mousemove', (ev) => {
+          if (!dragging) return;
+          panoOffsetX = clampOffset(startOffset + (ev.clientX - dragStartX));
+          strip.style.transform = `translateX(${panoOffsetX}px)`;
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+
+        viewport.addEventListener('touchstart', (ev) => {
+          if (!ev.touches.length) return;
+          dragging = true;
+          dragStartX = ev.touches[0].clientX;
+          startOffset = panoOffsetX;
+        }, { passive: true });
+        viewport.addEventListener('touchmove', (ev) => {
+          if (!dragging || !ev.touches.length) return;
+          panoOffsetX = clampOffset(startOffset + (ev.touches[0].clientX - dragStartX));
+          strip.style.transform = `translateX(${panoOffsetX}px)`;
+        }, { passive: true });
+        viewport.addEventListener('touchend', () => { dragging = false; });
+
+        document.getElementById('pano-reset-btn').addEventListener('click', () => {
+          panoOffsetX = 0;
+          strip.style.transform = 'translateX(0px)';
+        });
+      }
+
+      // Avvio sicuro
+      try {
+        loadState();
+        bindEvents();
+        renderAll();
+      } catch (err) {
+        console.error('Errore inizializzazione Bergamo Fortezza Digitale Aperta:', err);
+        showToast('Si è verificato un errore durante il caricamento.');
+      }
+    })();
+  </script>
+</body>
+</html>
