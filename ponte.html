@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ponte Levatoio 3D · Bergamo Fortezza Digitale Aperta</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="glass.css">
+  <style>
+    body { overflow: hidden; height: 100dvh; display: flex; flex-direction: column; }
+    #stage3d { position: fixed; inset: 0; z-index: 0; touch-action: none; }
+    .ponte-intro {
+      position: fixed; left: max(16px, env(safe-area-inset-left)); top: calc(max(14px, env(safe-area-inset-top)) + 56px);
+      z-index: 20; max-width: 380px; pointer-events: none;
+    }
+    .ponte-intro h1 { font-size: clamp(1.5rem, 2.8vw, 2.3rem); margin-bottom: 6px; }
+    .ponte-intro p { font-size: 13px; color: var(--ink-muted); }
+    .ponte-hud {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
+      width: min(860px, calc(100vw - 24px));
+      padding: 16px 20px; border-radius: 26px;
+      background: var(--lg-bg);
+      backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-specular), var(--lg-shadow);
+      display: grid; gap: 12px;
+    }
+    .ponte-slider-row { display: flex; align-items: center; gap: 14px; }
+    .ponte-slider-row output {
+      font: 600 18px/1 var(--font-serif); min-width: 44px; color: var(--ink);
+    }
+    input[type="range"] {
+      flex: 1; accent-color: var(--accent-bright); cursor: pointer; height: 6px;
+    }
+    .ponte-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    #statusMsg { font-size: 12.5px; color: var(--ink-muted); }
+  </style>
+</head>
+<body>
+  <div class="lg-top-bubbles" role="navigation" aria-label="Navigazione 3D">
+    <div class="lg-bubble-group">
+      <a class="lg-bubble lg-logo-bubble" href="index.html">
+        <span class="lg-logo-dot" aria-hidden="true">◆</span>
+        <span>Bergamo Fortezza</span>
+      </a>
+      <a class="lg-bubble" href="index.html">← Home</a>
+      <span class="lg-bubble is-accent">3D Ponte</span>
+      <a class="lg-bubble" href="itinerario.html">16 tappe</a>
+    </div>
+  </div>
+
+  <div class="ponte-intro">
+    <span class="ed-eyebrow">Porta Sant’Agostino · Simulazione 3D</span>
+    <h1>Ponte Levatoio.</h1>
+    <p>Modello architettonico dimostrativo (0° abbassato – 90° chiuso). Trascina per orbitare, usa lo slider o carica un modello CAD .glb.</p>
+  </div>
+
+  <div id="stage3d" role="img" aria-label="Modello 3D interattivo del ponte levatoio"></div>
+
+  <div class="ponte-hud">
+    <div class="ponte-slider-row">
+      <output id="o">0°</output>
+      <input id="a" type="range" min="0" max="90" value="0" aria-label="Angolo di sollevamento">
+    </div>
+    <div class="ponte-actions">
+      <button type="button" class="lg-bubble is-accent" id="btnRaise">Solleva 90°</button>
+      <button type="button" class="lg-bubble" id="btnLower">Abbassa 0°</button>
+      <button type="button" class="lg-bubble" id="btnDeck">Impalcato</button>
+      <button type="button" class="lg-bubble" id="btnHinge">Cerniera</button>
+      <button type="button" class="lg-bubble" id="btnChallenge">Sfida angolo</button>
+      <label class="lg-bubble">Carica .GLB <input id="f" type="file" accept=".glb" style="display:none;"></label>
+    </div>
+    <div id="statusMsg" role="status">Trascina per ruotare, scorri o pizzica per lo zoom.</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const info = t => { $('statusMsg').textContent = t; };
+    let goal = null, angle = 0, target = 0;
+
+    /* CINEMATICA: unico punto da aggiornare con eventuale modello CAD */
+    const kinematics = (pivot, deg) => { pivot.rotation.x = -deg * Math.PI / 180; };
+
+    function setAngle(d) {
+      target = Math.max(0, Math.min(90, +d));
+      $('a').value = target;
+      $('o').textContent = Math.round(target) + '°';
+      if (goal !== null && Math.round(target) === goal) {
+        info('Obiettivo raggiunto (' + goal + '°)!');
+        goal = null;
+      }
+    }
+    $('a').oninput = e => setAngle(e.target.value);
+    $('btnRaise').onclick = () => setAngle(90);
+    $('btnLower').onclick = () => setAngle(0);
+    $('btnDeck').onclick = () => info('Impalcato ligneo rinforzato: ruota attorno all’asse di cerniera chiudendo il fornice di Porta Sant’Agostino.');
+    $('btnHinge').onclick = () => info('Cerniera inferiore: asse di rotazione dimostrativo allineato all’origine locale del modello GLB.');
+    $('btnChallenge').onclick = () => {
+      goal = Math.round(Math.random() * 16 + 1) * 5;
+      info('Sfida cinematica: porta il ponte esattamente a ' + goal + '° con lo slider.');
+    };
+
+    try {
+      const container = $('stage3d');
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.1;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x09090b);
+      scene.fog = new THREE.FogExp2(0x09090b, 0.028);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
+      camera.position.set(10.5, 6.2, 13.5);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.minDistance = 6;
+      controls.maxDistance = 24;
+      controls.maxPolarAngle = Math.PI * 0.48;
+      controls.target.set(0, 1.4, 1.6);
+
+      // Illuminazione architettonica (chiave calda + rim cremisi sottile + emisfera)
+      scene.add(new THREE.HemisphereLight(0xf5f4f0, 0x16161d, 0.72));
+      const sun = new THREE.DirectionalLight(0xfff1dc, 1.45);
+      sun.position.set(10, 16, 11);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.near = 2; sun.shadow.camera.far = 40;
+      sun.shadow.camera.left = -10; sun.shadow.camera.right = 10;
+      sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+      scene.add(sun);
+
+      const rim = new THREE.PointLight(0xc52b2b, 1.4, 18);
+      rim.position.set(-6, 4.5, -3);
+      scene.add(rim);
+
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x3b3938, roughness: 0.88, metalness: 0.06 });
+      const darkStone = new THREE.MeshStandardMaterial({ color: 0x222124, roughness: 0.92, metalness: 0.08 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c3624, roughness: 0.78, metalness: 0.08 });
+      const ironMat = new THREE.MeshStandardMaterial({ color: 0x1c1c20, roughness: 0.42, metalness: 0.85 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x9e1b1b, roughness: 0.55, metalness: 0.2 });
+
+      const addBox = (w, h, d, mat, x, y, z, parent = scene) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        m.castShadow = true; m.receiveShadow = true;
+        parent.add(m);
+        return m;
+      };
+
+      // Basamento e fossato d'acqua scura
+      const moat = new THREE.Mesh(
+        new THREE.PlaneGeometry(60, 60),
+        new THREE.MeshStandardMaterial({ color: 0x0d1116, roughness: 0.16, metalness: 0.55 })
+      );
+      moat.rotation.x = -Math.PI / 2;
+      moat.position.y = -1.6;
+      moat.receiveShadow = true;
+      scene.add(moat);
+
+      // Spalla fortezza e spalla esterna
+      addBox(12, 1.6, 5.2, darkStone, 0, -0.8, -2.6);
+      addBox(10, 1.6, 4.8, darkStone, 0, -0.8, 6.9);
+
+      // Portale monumentale (Porta Sant'Agostino stilizzata)
+      addBox(2.2, 4.4, 1.8, stoneMat, -2.4, 2.2, -0.9);
+      addBox(2.2, 4.4, 1.8, stoneMat, 2.4, 2.2, -0.9);
+      addBox(7.2, 1.4, 2.0, stoneMat, 0, 5.0, -0.9);
+      addBox(7.6, 0.35, 2.25, darkStone, 0, 5.85, -0.9);
+      // Stemma cremisi veneziano sul frontone
+      addBox(0.9, 0.9, 0.18, accentMat, 0, 5.0, 0.16);
+
+      // Gruppo mobile (cerniera a y=0, z=0)
+      const pivot = new THREE.Group();
+      scene.add(pivot);
+
+      const deckGroup = new THREE.Group();
+      addBox(2.7, 0.22, 4.4, woodMat, 0, 0.08, 2.2, deckGroup);
+      // Traverse di rinforzo in ferro
+      addBox(2.78, 0.26, 0.18, ironMat, 0, 0.09, 0.6, deckGroup);
+      addBox(2.78, 0.26, 0.18, ironMat, 0, 0.09, 2.2, deckGroup);
+      addBox(2.78, 0.26, 0.18, ironMat, 0, 0.09, 3.9, deckGroup);
+      // Asse cerniera
+      const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.1, 20), ironMat);
+      hinge.rotation.z = Math.PI / 2;
+      deckGroup.add(hinge);
+      pivot.add(deckGroup);
+      let deck = deckGroup;
+
+      // Catene dinamiche collegate ai punti di sollevamento del portale
+      const chainMat = new THREE.LineBasicMaterial({ color: 0xb0a99f });
+      const mkChain = () => {
+        const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+        const l = new THREE.Line(g, chainMat);
+        scene.add(l);
+        return l;
+      };
+      const chainL = mkChain(), chainR = mkChain();
+
+      function updateChains() {
+        const tipL = new THREE.Vector3(-1.32, 0.18, 3.9);
+        const tipR = new THREE.Vector3(1.32, 0.18, 3.9);
+        pivot.localToWorld(tipL);
+        pivot.localToWorld(tipR);
+        chainL.geometry.setFromPoints([new THREE.Vector3(-1.45, 4.2, -0.05), tipL]);
+        chainR.geometry.setFromPoints([new THREE.Vector3(1.45, 4.2, -0.05), tipR]);
+      }
+
+      $('f').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        file.arrayBuffer().then(buf => new THREE.GLTFLoader().parse(buf, '', gltf => {
+          pivot.remove(deck);
+          deck = gltf.scene;
+          pivot.add(deck);
+          info('Modello GLB caricato sulla cerniera locale.');
+        }, () => info('File GLB non valido o danneggiato.')));
+      };
+
+      let lw = 0, lh = 0;
+      (function loop() {
+        requestAnimationFrame(loop);
+        angle += (target - angle) * 0.08;
+        kinematics(pivot, angle);
+        pivot.updateMatrixWorld();
+        updateChains();
+        const w = container.clientWidth, h = container.clientHeight;
+        if (w !== lw || h !== lh) {
+          lw = w; lh = h;
+          renderer.setSize(w, h);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        controls.update();
+        renderer.render(scene, camera);
+      })();
+    } catch (e) {
+      info('Visualizzazione WebGL 3D non disponibile su questo dispositivo.');
+    }
+  </script>
+</body>
+</html>

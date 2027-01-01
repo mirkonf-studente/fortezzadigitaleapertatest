@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Bergamo Fortezza Digitale Aperta · Mura Venete UNESCO</title>
+  <meta name="description" content="Volo interattivo e guida culturale digitale dalla Repubblica di Venezia alle Mura Veneziane di Bergamo, Patrimonio Mondiale UNESCO.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"></noscript>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="glass.css">
+</head>
+<body>
+  <a class="skip-link" href="#ed" data-i18n="skip">Vai ai contenuti testuali</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollBar"></div></div>
+
+  <!-- Stage video Google Earth Studio -->
+  <div id="map" aria-hidden="true">
+    <video id="volo" muted playsinline webkit-playsinline preload="auto"></video>
+  </div>
+
+  <!-- Top Floating Liquid Glass Bubbles (nessuna barra superiore, nessuna impostazione) -->
+  <div class="lg-top-bubbles" role="navigation" aria-label="Navigazione rapida">
+    <div class="lg-bubble-group">
+      <button type="button" class="lg-bubble lg-logo-bubble" id="btnLogoTop">
+        <span class="lg-logo-dot" aria-hidden="true">◆</span>
+        <span>Bergamo Fortezza</span>
+      </button>
+      <a class="lg-bubble lg-hide-xs" href="ponte.html" data-i18n="nav3d">3D</a>
+      <button type="button" class="lg-bubble" id="btnTopStops" data-open-profile data-i18n="navStops">16 tappe</button>
+      <button type="button" class="lg-bubble lg-hide-xs" id="btnTop360">360°</button>
+    </div>
+
+    <div class="lg-bubble-group">
+      <div class="lg-bubble lg-lang-bubble" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="lg-bubble" id="btnOpenMenu" aria-expanded="false" aria-controls="lgDrawer">
+        <span aria-hidden="true">☰</span>
+        <span data-i18n="navMenu">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="note" role="status" aria-live="polite"></div>
+  <div class="earth-credit" aria-label="Attribuzione">Google Earth Studio · © Google e fornitori</div>
+
+  <!-- 4 Capitoli del volo (pista estesa per scorrimento Apple-grade) -->
+  <main id="story">
+    <section class="ch on" data-chap="0" data-label-it="Serenissima" data-label-en="Serenissima">
+      <span class="ch-eyebrow" data-i18n="ch0_eyebrow">La Repubblica di Venezia</span>
+      <h1 data-i18n="ch0_title">La Serenissima.</h1>
+      <h3 data-i18n="ch0_sub">Dalla laguna alle Mura di Bergamo. Un impero tra terra e mare.</h3>
+      <p data-i18n="ch0_body">Per secoli, la Repubblica di Venezia costruì una rete di domini, porti, città fortificate e territori strategici, collegando il Mediterraneo orientale alla pianura padana.</p>
+      <div class="ch-hint" data-i18n="ch0_hint">Scorri lentamente per iniziare il volo ↓</div>
+    </section>
+
+    <section class="ch" data-chap="1" data-label-it="Due domini" data-label-en="Two domains">
+      <span class="ch-eyebrow" data-i18n="ch1_eyebrow">Geografia della Repubblica</span>
+      <h2 data-i18n="ch1_title">Due domini. Un’unica potenza.</h2>
+      <p data-i18n="ch1_body">La Repubblica organizzò la propria presenza attraverso lo Stato da Mar, proiettato sulle rotte dell’Adriatico e del Mediterraneo, e lo Stato da Terra, vitale per città, commerci e difesa.</p>
+      <div class="ch-actions">
+        <button type="button" class="lg-bubble" id="btnToMar" data-i18n="ch1_b1">Stato da Mar</button>
+        <button type="button" class="lg-bubble is-accent" id="btnToTerra" data-i18n="ch1_b2">Esplora lo Stato da Terra</button>
+      </div>
+    </section>
+
+    <section class="ch" data-chap="2" data-label-it="Stato da Terra" data-label-en="Mainland">
+      <span class="ch-eyebrow" data-i18n="ch2_eyebrow">Avamposto Occidentale</span>
+      <h2 data-i18n="ch2_title">A occidente, Bergamo.</h2>
+      <p data-i18n="ch2_body">Nel sistema territoriale veneziano, Bergamo rappresentava il nodo strategico più occidentale: la posizione sul colle e la cinta bastionata garantivano difesa e controllo dei confini di Terraferma.</p>
+      <div class="ch-actions">
+        <button type="button" class="lg-bubble is-accent" id="btnToBergamo" data-i18n="ch2_b1">Arriva alle Mura di Bergamo</button>
+      </div>
+    </section>
+
+    <section class="ch" id="ch4" data-chap="3" data-label-it="Bergamo" data-label-en="Bergamo">
+      <span class="ch-eyebrow" data-i18n="ch3_eyebrow">Città Alta · 1561–1588 · UNESCO</span>
+      <h2 data-i18n="ch3_title">Bergamo. La fortezza occidentale.</h2>
+      <p data-i18n="ch3_body">Un sistema difensivo monumentale lungo circa 6 km con quattro porte storiche, oggi Patrimonio Mondiale UNESCO.</p>
+      <div class="ch-actions">
+        <button type="button" class="lg-bubble is-accent" data-open-profile data-i18n="ch3_cta">Esplora le 16 tappe</button>
+        <a class="lg-bubble" href="ponte.html" data-i18n="ch3_3d">Ponte Levatoio 3D</a>
+      </div>
+      <div class="ch-gates" id="gates" aria-label="Porte di Bergamo"></div>
+    </section>
+  </main>
+
+  <!-- Sezione editoriale essenziale (nessuna Info Pratiche né elenco 16 tappe in home) -->
+  <div id="ed">
+    <section class="ed-section" id="mura" data-ed-label-it="Le Mura" data-ed-label-en="The Walls">
+      <span class="ed-eyebrow" data-i18n="ed1_eyebrow">Patrimonio Mondiale UNESCO · 2017–2027</span>
+      <div class="ed-two">
+        <h2 data-i18n="ed1_title">Le Mura Veneziane di Bergamo.</h2>
+        <div>
+          <p data-i18n="ed1_p1">Costruite dalla Repubblica di Venezia tra il 1561 e il 1588, circondano Città Alta con quattro porte monumentali: Sant’Agostino, San Giacomo, Sant’Alessandro e San Lorenzo (poi Garibaldi).</p>
+          <p style="margin-top:14px;color:var(--ink-muted);" data-i18n="ed1_p2">Dal 2017 fanno parte del sito UNESCO seriale transnazionale delle opere di difesa veneziane tra XVI e XVII secolo: Stato da Terra – Stato da Mar occidentale.</p>
+          <div class="ed-links">
+            <a href="https://whc.unesco.org/en/list/1533" target="_blank" rel="noopener">Scheda UNESCO ↗</a>
+            <a href="https://lombardiabeniculturali.it/architetture/schede-complete/RL560-00126" target="_blank" rel="noopener">Lombardia Beni Culturali ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-cell"><b>1561–1588</b><span data-i18n="kpi1">Cantiere della fortezza</span></div>
+        <div class="kpi-cell"><b>~6 km</b><span data-i18n="kpi2">Perimetro bastionato</span></div>
+        <div class="kpi-cell"><b>4</b><span data-i18n="kpi3">Porte monumentali</span></div>
+        <div class="kpi-cell"><b>2017</b><span data-i18n="kpi4">Iscrizione UNESCO</span></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="esperienze">
+      <div class="ed-half">
+        <article class="ed-surface">
+          <div>
+            <span class="ed-eyebrow" data-i18n="exp1_eyebrow">Meccanica &amp; 3D</span>
+            <h2 data-i18n="exp1_title">Il ponte levatoio.</h2>
+            <p data-i18n="exp1_body">Simulazione interattiva 3D per Porta Sant’Agostino con cinematismo controllabile, hot-spot e supporto al caricamento di modelli CAD in formato GLB.</p>
+          </div>
+          <div><a class="lg-bubble" href="ponte.html" data-i18n="exp1_cta">Apri la demo 3D →</a></div>
+        </article>
+
+        <article class="ed-surface">
+          <div>
+            <span class="ed-eyebrow" data-i18n="exp2_eyebrow">Guida Adattiva · Pagina Dedicata</span>
+            <h2 data-i18n="exp2_title">Scopri le 16 tappe.</h2>
+            <p data-i18n="exp2_body">Scegli prima il tuo profilo di visita: creiamo il percorso giornaliero personalizzato con orari, link Google Maps, audio-guide, modalità Step-Free e info pratiche.</p>
+          </div>
+          <div><button type="button" class="lg-bubble is-accent" data-open-profile data-i18n="exp2_cta">Esplora le 16 tappe →</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ed-section" id="archivio" data-ed-label-it="Archivio 360°" data-ed-label-en="360° Archive">
+      <span class="ed-eyebrow" data-i18n="arch_eyebrow">Archivio Sferico</span>
+      <h2 data-i18n="arch_title">Bergamo, Peschiera, Palmanova.</h2>
+      <div class="arch-grid" id="arch"></div>
+    </section>
+
+    <footer class="site-footer" id="crediti">
+      <div>
+        <strong>Bergamo Fortezza Digitale Aperta</strong>
+        <p data-i18n="footer_desc">Guida culturale digitale · Mura Venete UNESCO (2017–2027). Sequenza aerea realizzata con Google Earth Studio; immagini © Google e rispettivi fornitori.</p>
+        <div class="site-footer-links">
+          <a href="itinerario.html" data-i18n="footer_it">Guida UNESCO &amp; Info pratiche</a>
+          <a href="ponte.html" data-i18n="footer_ponte">Demo 3D Ponte</a>
+          <a href="https://fondoambiente.it/luoghi/le-mura-venete-di-bergamo" target="_blank" rel="noopener">Fonti storiche (FAI) ↗</a>
+          <span data-i18n="footer_priv">Privacy: nessun cookie pubblicitario o tracciamento di terze parti.</span>
+        </div>
+      </div>
+      <button type="button" class="lg-bubble" id="btnBackTop" data-i18n="backTop">Torna in cima ↑</button>
+    </footer>
+  </div>
+
+  <!-- Bottom Liquid Glass Dock (con pillola scorrevole) -->
+  <div class="lg-dock-wrap">
+    <nav class="lg-dock" id="lgDock" aria-label="Capitoli del percorso">
+      <div class="lg-pill-indicator" id="lgPill" aria-hidden="true"></div>
+    </nav>
+  </div>
+
+  <!-- Audio Guide Trigger & Sheet -->
+  <button type="button" class="lg-bubble lg-audio-bubble" id="btnAudioToggle" aria-expanded="false" aria-controls="lgAudioSheet">
+    <span aria-hidden="true">🎧</span>
+    <span data-i18n="audioBtn">Audio guida</span>
+  </button>
+
+  <div class="lg-audio-sheet" id="lgAudioSheet" hidden role="region" aria-label="Audio guida">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <strong style="font-size:13.5px;" data-i18n="audioTitle">Audio guida · Bergamo Fortezza</strong>
+      <button type="button" class="lg-bubble" style="min-height:32px;padding:4px 10px;" id="btnAudioClose" aria-label="Chiudi">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button type="button" class="lg-bubble is-accent" style="min-height:34px;padding:6px 14px;" id="btnAudioPlay" data-i18n="audioPlay">▶ Ascolta</button>
+      <button type="button" class="lg-bubble" style="min-height:34px;padding:6px 14px;" id="btnAudioStop" data-i18n="audioStop">■ Stop</button>
+    </div>
+    <div class="lg-audio-transcript" id="audioTranscript"></div>
+  </div>
+
+  <!-- Automatic Flight Tour Controls -->
+  <div id="tour" hidden role="status">
+    <span id="cap" style="font-size:12.5px;color:var(--ink-muted);">Dal globo a Città Alta</span>
+    <button type="button" class="lg-bubble" style="min-height:32px;padding:5px 12px;" id="tP">Pausa</button>
+    <button type="button" class="lg-bubble is-accent" style="min-height:32px;padding:5px 12px;" id="tStop">Interrompi</button>
+  </div>
+
+  <!-- Gate / City Card -->
+  <aside id="card" hidden aria-label="Scheda approfondimento"></aside>
+
+  <!-- Liquid Glass Drawer Menu -->
+  <div class="lg-backdrop" id="lgBackdrop" hidden></div>
+  <aside class="lg-drawer" id="lgDrawer" hidden aria-label="Menu principale">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <strong style="font-family:var(--font-serif);font-size:20px;">Bergamo Fortezza</strong>
+      <button type="button" class="lg-bubble" style="min-height:34px;padding:6px 12px;" id="btnCloseMenu" data-i18n="close">Chiudi</button>
+    </div>
+
+    <div class="lg-drawer-label" data-i18n="menuChapters">Capitoli del volo</div>
+    <div class="lg-drawer-list" id="drawerChapters"></div>
+
+    <div class="lg-drawer-label" data-i18n="menuExplore">Esperienza &amp; Guide</div>
+    <div class="lg-drawer-list">
+      <button type="button" class="lg-drawer-item is-featured" data-open-profile>
+        <span data-i18n="menuProfile">Esplora le 16 tappe (scegli profilo)</span><span>→</span>
+      </button>
+      <a class="lg-drawer-item" href="itinerario.html">
+        <span data-i18n="menuFullGuide">Guida UNESCO &amp; Info pratiche</span><span>↗</span>
+      </a>
+      <a class="lg-drawer-item" href="ponte.html">
+        <span data-i18n="menuBridge">Demo 3D Ponte Levatoio</span><span>↗</span>
+      </a>
+      <button type="button" class="lg-drawer-item" id="btnMenuTour">
+        <span data-i18n="menuTour">Riproduci sorvolo automatico</span><span>▷</span>
+      </button>
+      <button type="button" class="lg-drawer-item" id="btnMenu360">
+        <span data-i18n="menu360">Visore 360° (Archivio sferico)</span><span>◎</span>
+      </button>
+      <button type="button" class="lg-drawer-item" id="btnMenuAudio">
+        <span data-i18n="menuAudio">Audio guida &amp; trascrizione</span><span>🎧</span>
+      </button>
+    </div>
+
+    <div class="lg-drawer-label" data-i18n="menuGates">Porte di Bergamo (Google Maps)</div>
+    <div class="lg-drawer-list">
+      <a class="lg-drawer-item" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.70417,9.672072&travelmode=walking"><span>Porta Sant’Agostino</span><span>↗</span></a>
+      <a class="lg-drawer-item" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.701208,9.662958&travelmode=walking"><span>Porta San Giacomo</span><span>↗</span></a>
+      <a class="lg-drawer-item" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.706622,9.662822&travelmode=walking"><span>Porta San Lorenzo (Garibaldi)</span><span>↗</span></a>
+      <a class="lg-drawer-item" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.706489,9.657842&travelmode=walking"><span>Porta Sant’Alessandro</span><span>↗</span></a>
+    </div>
+  </aside>
+
+  <!-- Profile-First Wizard Modal (aperto al clic su "Esplora le 16 tappe") -->
+  <dialog id="profileDialog" class="lg-dialog" aria-labelledby="wizardTitle">
+    <div class="lg-dialog-head">
+      <div>
+        <div class="ed-eyebrow" style="margin-bottom:4px;" data-i18n="wizEyebrow">Itinerario Personalizzato · 16 Tappe</div>
+        <h3 id="wizardTitle" style="font-size:22px;" data-i18n="wizTitle">Qual è il tuo profilo di visita?</h3>
+      </div>
+      <button type="button" class="lg-bubble" style="min-height:36px;padding:6px 14px;" id="btnCloseWizard" data-i18n="close">Chiudi</button>
+    </div>
+
+    <div class="lg-dialog-body">
+      <p style="font-size:14px;color:var(--ink-muted);" data-i18n="wizDesc">Seleziona profilo e punto di partenza: generiamo subito il tuo percorso adattivo completo di orari, Google Maps, audio-guide, 360° e info pratiche.</p>
+
+      <div class="profile-grid" role="group" aria-label="Profilo di visita">
+        <button type="button" class="profile-card" data-wiz-profile="adult" aria-pressed="true">
+          <strong data-i18n="profAdultT">Storia &amp; Architettura</strong>
+          <span data-i18n="profAdultD">Passo regolare, anello completo delle 16 tappe, porte, cannoniere e Atlante UNESCO.</span>
+        </button>
+        <button type="button" class="profile-card" data-wiz-profile="young" aria-pressed="false">
+          <strong data-i18n="profYoungT">Esploratore Dinamico</strong>
+          <span data-i18n="profYoungD">Ritmo vivace, giornata intera tra Città Bassa, funicolare, mura e panorami.</span>
+        </button>
+        <button type="button" class="profile-card" data-wiz-profile="family" aria-pressed="false">
+          <strong data-i18n="profFamT">Famiglia &amp; Soste</strong>
+          <span data-i18n="profFamD">Ritmo disteso, modalità Step-Free consigliata, soste panoramiche e uscite rapide.</span>
+        </button>
+        <button type="button" class="profile-card" data-wiz-profile="senior" aria-pressed="false">
+          <strong data-i18n="profSenT">Passo Calmo &amp; Accessibile</strong>
+          <span data-i18n="profSenD">Percorso senza barriere (Step-Free), pause confortevoli e schede 360° per i tratti ripidi.</span>
+        </button>
+      </div>
+
+      <div class="wizard-row">
+        <div class="wizard-label" data-i18n="wizOrigin">Punto di partenza</div>
+        <div class="wizard-pills" role="group">
+          <button type="button" class="wizard-pill" data-wiz-origin="station" aria-pressed="true" data-i18n="origSt">Stazione FS</button>
+          <button type="button" class="wizard-pill" data-wiz-origin="portanuova" aria-pressed="false" data-i18n="origPn">Porta Nuova</button>
+          <button type="button" class="wizard-pill" data-wiz-origin="fara" aria-pressed="false" data-i18n="origFa">Parcheggio Fara (Auto)</button>
+          <button type="button" class="wizard-pill" data-wiz-origin="current" aria-pressed="false" data-i18n="origGps">Posizione attuale (GPS)</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:20px;">
+        <div class="wizard-row">
+          <div class="wizard-label" data-i18n="wizAcc">Accessibilità</div>
+          <div class="wizard-pills">
+            <button type="button" class="wizard-pill" data-wiz-acc="standard" aria-pressed="true" data-i18n="accStd">Standard</button>
+            <button type="button" class="wizard-pill" data-wiz-acc="stepfree" aria-pressed="false" data-i18n="accSf">Step-Free (senza barriere)</button>
+          </div>
+        </div>
+        <div class="wizard-row">
+          <div class="wizard-label" data-i18n="wizScope">Estensione</div>
+          <div class="wizard-pills">
+            <button type="button" class="wizard-pill" data-wiz-scope="full" aria-pressed="true" data-i18n="scFull">Giornata intera</button>
+            <button type="button" class="wizard-pill" data-wiz-scope="alta" aria-pressed="false" data-i18n="scAlta">Solo Città Alta</button>
+          </div>
+        </div>
+        <div class="wizard-row">
+          <label class="wizard-label" for="wizStartTime" data-i18n="wizTime">Orario inizio</label>
+          <input type="time" id="wizStartTime" class="wizard-time" value="09:30">
+        </div>
+      </div>
+
+      <div class="wizard-footer">
+        <span id="wizSummary" style="font-size:13px;color:var(--ink-muted);"></span>
+        <button type="button" class="lg-bubble is-accent" id="btnLaunchItinerary" data-i18n="wizGo">Genera il mio itinerario →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 360 Spherical Archive Viewer -->
+  <dialog id="d360" class="lg-dialog" aria-label="Archivio sferico 360°">
+    <div class="lg-dialog-head">
+      <h3 style="font-size:20px;">Archivio Sferico 360°</h3>
+      <button type="button" class="lg-bubble" style="min-height:34px;padding:6px 12px;" id="btnClose360" data-i18n="close">Chiudi</button>
+    </div>
+    <div class="lg-dialog-body">
+      <div class="pano-controls">
+        <select id="sc" aria-label="Città">
+          <option>Bergamo</option>
+          <option>Peschiera del Garda</option>
+          <option>Palmanova</option>
+        </select>
+        <select id="sp" aria-label="Panorama"></select>
+        <label class="lg-bubble" style="min-height:36px;padding:6px 12px;">
+          Carica foto 360° (2:1)
+          <input id="up" type="file" accept="image/*" style="display:none;">
+        </label>
+        <button type="button" class="lg-bubble" style="min-height:36px;padding:6px 12px;" id="rot">Auto-rotazione</button>
+        <button type="button" class="lg-bubble" style="min-height:36px;padding:6px 12px;" id="btnReset360">Ripristina</button>
+      </div>
+      <div id="pano" tabindex="0"></div>
+      <p id="pm" style="font-size:13px;color:var(--ink-muted);"></p>
+    </div>
+  </dialog>
+
+  <script defer src="home.js"></script>
+</body>
+</html>
