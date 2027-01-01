@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Itinerario 16 tappe · Bergamo Fortezza Digitale Aperta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 64rem; padding: 20px 18px 80px; background: var(--bg-light); color: var(--text-light); font: 400 15.5px/1.6 var(--font-sans); }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    a { color: var(--red); text-underline-offset: 3px; }
+    h1, h2 { font-family: var(--font-serif); letter-spacing: -.02em; line-height: 1.1; margin: 12px 0 8px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 22px; }
+    input[type="search"] {
+      flex: 1; min-width: 220px; padding: 11px 16px; border-radius: 999px;
+      border: 1px solid rgba(0,0,0,.16); background: #fff; font: 400 15px var(--font-sans);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+    details { background: #fff; border: 1px solid rgba(0,0,0,.1); border-radius: 22px; padding: 0 18px; transition: box-shadow .2s; }
+    details[open] { box-shadow: 0 10px 26px rgba(0,0,0,.07); }
+    summary { min-height: 60px; padding: 14px 0; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-muted-light); margin-top: 4px; }
+    .badge { padding: 2px 8px; border-radius: 999px; background: #f2f2f4; }
+    dl { margin: 8px 0 14px; }
+    dt { font-weight: 600; font-size: 13.5px; margin-top: 10px; }
+    dd { margin: 2px 0 0; color: #444; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 16px; border-top: 1px solid rgba(0,0,0,.08); }
+    button, .pill-link {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(0,0,0,.15);
+      background: #fafafa; color: var(--text-light); font: 500 13px var(--font-sans);
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button:hover, .pill-link:hover { border-color: var(--red); color: var(--red); }
+    #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #141416; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">← Torna al volo</a>
+    <a href="index.html#info-pratiche">Info pratiche</a>
+  </header>
+
+  <h1>Itinerario delle 16 tappe</h1>
+  <p style="color:#525252">Percorso completo lungo le Mura Veneziane di Bergamo (~6 km · 2h30). Elenco in coordinamento con gruppi e docenti.</p>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Cerca una tappa, una porta o una parola chiave…" aria-label="Cerca tra le 16 tappe">
+  </div>
+
+  <div class="grid" id="t"></div>
+  <h2 style="margin-top:42px">Schede trasversali</h2>
+  <div class="grid" id="x"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    const esc = v => String(v || "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const toast = msg => {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = "none"; }, 2400);
+    };
+
+    async function shareStop(id, name) {
+      const url = `${location.origin}${location.pathname}#tappa-${id}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: `${name} · Mura di Bergamo`, url }); return; } catch (_) {}
+      }
+      try { await navigator.clipboard.writeText(url); toast("Link della tappa copiato!"); }
+      catch (_) { toast(url); }
+    }
+
+    function card(t, idx) {
+      const anchor = t.id ? `tappa-${t.id}` : `extra-${idx}`;
+      const mapBtn = Array.isArray(t.coord)
+        ? `<a class="pill-link" href="https://maps.google.com/?q=${t.coord[0]},${t.coord[1]}" target="_blank" rel="noopener">📍 Mappe</a>`
+        : "";
+      const shareBtn = t.id
+        ? `<button type="button" onclick="shareStop(${t.id}, '${esc(t.nome).replace(/'/g, "\'")}')">↗ Condividi tappa</button>`
+        : "";
+      return `
+        <details id="${anchor}">
+          <summary>
+            <strong>${esc(t.nome)}</strong>
+            <div class="meta">
+              <span class="badge">${esc(t.stato)}</span>
+              ${t.tempo ? `<span class="badge">⏱ ${esc(t.tempo)}</span>` : ""}
+            </div>
+          </summary>
+          ${t.accessibilita ? `<p style="font-size:13px;color:#525252;margin:6px 0"><strong>Accessibilità:</strong> ${esc(t.accessibilita)}</p>` : ""}
+          <dl>
+            ${SEZIONI.map((n, i) => `<dt>${n}</dt><dd>${esc(t.sezioni[i] || "Contenuto in preparazione")}</dd>`).join("")}
+          </dl>
+          <div class="actions">${mapBtn}${shareBtn}</div>
+        </details>`;
+    }
+
+    function render(filter = "") {
+      const f = filter.trim().toLowerCase();
+      const match = item => !f || item.nome.toLowerCase().includes(f) || (item.sezioni || []).some(s => s.toLowerCase().includes(f));
+      document.getElementById("t").innerHTML = TAPPE.filter(match).map(card).join("") || "<p>Nessuna tappa trovata.</p>";
+      document.getElementById("x").innerHTML = TRASVERSALI.filter(match).map(card).join("");
+    }
+
+    document.getElementById("q").addEventListener("input", e => render(e.target.value));
+    render();
+
+    if (location.hash) {
+      const target = document.querySelector(location.hash);
+      if (target && target.tagName === "DETAILS") { target.open = true; target.scrollIntoView({ behavior: "smooth" }); }
+    }
+  </script>
+</body>
+</html>
