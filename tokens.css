@@ -1,32 +1,58 @@
+/* Bergamo Fortezza Digitale Aperta — Unified Design Tokens (Obsidian + Alabaster + Venetian Crimson) */
 :root {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font: var(--font-sans);
 
-  --red: #9E1B1B;
-  --red-bright: #C52B2B;
-  --bg-dark: #0A0A0A;
-  --bg-surface: #141414;
-  --bg-light: #FAFAFA;
-  --text-dark: #F5F5F7;
-  --text-muted-dark: rgba(245, 245, 247, 0.74);
-  --text-light: #171717;
-  --text-muted-light: #525252;
+  /* Unica palette editoriale per l'intero sito */
+  --bg: #09090B;
+  --bg-elevated: #111115;
+  --bg-card: #15151A;
+  --bg-soft: #1C1C23;
 
-  /* Liquid Glass tokens */
-  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
-  --glass-bg-solid: rgba(18, 18, 20, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.24);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.36);
-  --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --ink: #F5F4F0;
+  --ink-muted: rgba(245, 244, 240, 0.72);
+  --ink-subtle: rgba(245, 244, 240, 0.48);
 
-  --glass-light-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.64));
-  --glass-light-solid: rgba(250, 250, 252, 0.96);
-  --glass-light-border: rgba(0, 0, 0, 0.12);
-  --glass-light-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --glass-light-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  --header-h: calc(58px + env(safe-area-inset-top, 0px));
+  /* Unico accento: Cremisi Veneziano */
+  --accent: #9E1B1B;
+  --accent-bright: #C52B2B;
+  --accent-hover: #B52424;
+  --accent-soft: rgba(197, 43, 43, 0.16);
+  --accent-border: rgba(197, 43, 43, 0.44);
+
+  /* Liquid Glass */
+  --lg-bg: linear-gradient(145deg, rgba(30, 30, 38, 0.62), rgba(14, 14, 18, 0.50));
+  --lg-bg-hover: linear-gradient(145deg, rgba(46, 46, 56, 0.74), rgba(22, 22, 28, 0.62));
+  --lg-bg-solid: rgba(16, 16, 20, 0.94);
+  --lg-border: rgba(255, 255, 255, 0.18);
+  --lg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  --lg-shadow: 0 16px 42px rgba(0, 0, 0, 0.48);
+
+  /* Semantic neutral-crimson tones (no rainbow colors) */
+  --status-ok-bg: rgba(245, 244, 240, 0.08);
+  --status-ok-border: rgba(245, 244, 240, 0.24);
+  --status-ok-ink: #F5F4F0;
+
+  --status-warn-bg: rgba(197, 43, 43, 0.14);
+  --status-warn-border: rgba(197, 43, 43, 0.38);
+  --status-warn-ink: #F5D5D5;
+
+  --status-danger-bg: rgba(158, 27, 27, 0.28);
+  --status-danger-border: rgba(197, 43, 43, 0.62);
+  --status-danger-ink: #FFFFFF;
+
   --radius-pill: 999px;
-  --radius-card: 22px;
+  --radius-card: 24px;
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --lg-bg: #141419;
+    --lg-bg-hover: #1E1E26;
+    --lg-bg-solid: #121216;
+  }
 }
