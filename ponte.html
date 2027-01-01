@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ponte levatoio · Bergamo Fortezza Digitale Aperta</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    body { margin: 0; padding: 16px max(14px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-bottom)); background: var(--bg-dark); color: var(--text-dark); font: 400 15px/1.5 var(--font-sans); }
+    a { color: #fff; }
+    h1 { font-family: var(--font-serif); margin: 10px 0 6px; }
+    #v { height: 56dvh; touch-action: none; border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); margin: 12px 0; }
+    button, label { min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: #141416; color: #fff; margin: 4px; display: inline-flex; align-items: center; cursor: pointer; }
+    input[type=range] { width: 100%; min-height: 44px; accent-color: var(--red-bright); }
+  </style>
+</head>
+<body>
+  <a href="index.html">← Torna al viaggio</a>
+  <h1>Ponte levatoio, Porta Sant’Agostino</h1>
+  <p><b>Modello dimostrativo</b>: forme generiche, nessun meccanismo storico. 0° abbassato, 90° sollevato.</p>
+  <div id="v" role="img" aria-label="Modello 3D del ponte"></div>
+  <input id="a" type="range" min="0" max="90" value="0" aria-label="Angolo del ponte">
+  <div>
+    <output id="o" style="margin-right:8px;font-weight:600">0°</output>
+    <button onclick="to(90)">Solleva ponte</button>
+    <button onclick="to(0)">Abbassa ponte</button>
+    <button onclick="info('Impalcato: la parte mobile. In questa demo ruota attorno alla cerniera.')">Hotspot: impalcato</button>
+    <button onclick="info('Cerniera: asse di rotazione dimostrativo, da aggiornare con il modello CAD.')">Hotspot: cerniera</button>
+    <button onclick="goal=Math.round(Math.random()*18)*5;info('Sfida: porta il ponte a '+goal+'° con lo slider.')">Sfida</button>
+    <button onclick="goal=null;info('Modalità esplorazione.')">Esplora</button>
+    <label>Carica GLB <input id="f" type="file" accept=".glb" hidden></label>
+  </div>
+  <p id="i" role="status">Trascina per ruotare, pizzica o usa la rotella per lo zoom.</p>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    const $ = id => document.getElementById(id), info = t => $("i").textContent = t;
+    let goal = null, angle = 0, target = 0;
+    const kinematics = (pivot, deg) => { pivot.rotation.x = -deg * Math.PI / 180; };
+    function set(d) { target = +d; $("a").value = d; $("o").textContent = Math.round(d) + "°"; if (goal !== null && +d === goal) info("Obiettivo raggiunto!"); }
+    const to = set; $("a").oninput = e => set(e.target.value);
+    try {
+      const r = new THREE.WebGLRenderer({ antialias: true }), sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100);
+      cam.position.set(10, 6, 13); $("v").appendChild(r.domElement);
+      const ctl = new THREE.OrbitControls(cam, r.domElement); ctl.enablePan = false; ctl.minDistance = 5; ctl.maxDistance = 20;
+      sc.add(new THREE.HemisphereLight(0xffffff, 0x333333, 1.1));
+      const box = (w, h, d, col, x, y, z, p = sc) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color: col })); m.position.set(x, y, z); p.add(m); return m; };
+      box(1.5, 3, 1, 0x777777, -2, 1.5, -.5); box(1.5, 3, 1, 0x777777, 2, 1.5, -.5); box(5.5, .8, 1, 0x777777, 0, 3.4, -.5); box(5.5, .5, 1, 0x555555, 0, -.4, 4.6);
+      const pivot = new THREE.Group(); sc.add(pivot); let deck = box(2.4, .2, 4, 0x9E1B1B, 0, 0, 2, pivot);
+      $("f").onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        f.arrayBuffer().then(b => new THREE.GLTFLoader().parse(b, "", g => { pivot.remove(deck); deck = g.scene; pivot.add(deck); info("GLB caricato come parte mobile."); }, () => info("File GLB non leggibile.")));
+      };
+      (function loop() {
+        requestAnimationFrame(loop); angle += (target - angle) * .08; kinematics(pivot, angle);
+        const w = $("v").clientWidth, h = $("v").clientHeight;
+        if (w !== loop.w || h !== loop.h) { loop.w = w; loop.h = h; r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+        ctl.update(); r.render(sc, cam);
+      })();
+    } catch (_) { info("Visualizzazione 3D non disponibile su questo dispositivo."); }
+  </script>
+</body>
+</html>
