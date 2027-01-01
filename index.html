@@ -1,0 +1,662 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bergamo Fortezza Digitale Aperta</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://overpass-api.de">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"></noscript>
+<style>
+:root{--r:#9E1B1B;--r2:#C52B2B;--k:#0A0A0A}*{box-sizing:border-box;margin:0}
+body{background:var(--k);color:#fff;font:300 clamp(15px,1.1vw,19px)/1.6 Inter,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2.4rem,6vw,6.5rem)}h2{font-size:clamp(2rem,4.5vw,4.5rem);margin-bottom:.4em}
+#map{position:fixed;inset:0;height:100dvh}#map.locked{pointer-events:none}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:max(10px,env(safe-area-inset-top)) 16px 10px;font-size:13px;background:linear-gradient(#000b,#0000)}
+header b{margin-right:auto;font-weight:600}
+button,.btn,select{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid #ffffff55;border-radius:30px;background:#141414cc;color:#fff;font:400 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--r2)}:focus-visible{outline:3px solid var(--r2);outline-offset:2px}.red{background:var(--r)}
+#story{position:relative;z-index:2;pointer-events:none}
+.ch{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:90px max(6vw,20px);text-shadow:0 2px 18px #000,0 0 4px #000}
+.ch>*{max-width:min(36rem,100%)}.ch button,.ch .btn{pointer-events:auto;margin:14px 8px 0 0;text-shadow:none}
+#ch4{justify-content:flex-end}
+.m{width:44px;height:44px;border:0;background:none;padding:0;pointer-events:auto!important}.m:after{content:"";width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #9e1b1b99,0 0 14px 6px #c52b2b88}.m.on:after{background:var(--r2)}
+.m span{position:absolute;top:34px;white-space:nowrap;text-shadow:0 1px 6px #000;display:none}.m.on span,.m:hover span{display:block}
+aside{position:fixed;z-index:6;right:12px;top:80px;bottom:12px;width:min(400px,calc(100% - 24px));overflow:auto;padding:22px;border-radius:20px;background:#141414f2;border:1px solid #fff3}
+@supports(backdrop-filter:blur(2px)){aside{background:#141414b8;backdrop-filter:blur(20px)}}
+@media(max-width:900px) and (orientation:portrait),(max-width:600px){aside{top:auto;left:8px;right:8px;width:auto;max-height:62dvh;bottom:max(8px,env(safe-area-inset-bottom))}}
+.ph{aspect-ratio:16/9;border:1px dashed #999;display:grid;place-items:center;color:#999;margin:12px 0}
+.pill{position:fixed;z-index:5;left:10px;bottom:max(10px,env(safe-area-inset-bottom));font-size:13px}
+#tour{position:fixed;z-index:5;right:10px;bottom:max(64px,env(safe-area-inset-bottom));max-width:340px;background:#141414ee;padding:12px;border-radius:16px}[hidden]{display:none!important}
+#ed{position:relative;z-index:3;background:linear-gradient(#0a0a0a,#fff 180px);color:#171717;padding:220px max(6vw,20px) 100px}
+#ed section{max-width:68rem;margin:0 auto 110px}#ed p{max-width:42rem;margin-bottom:1em}#ed a:not(.btn){color:var(--r)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+dialog{width:min(900px,96vw);max-height:94dvh;margin:auto;padding:16px;background:var(--k);color:#fff;border:1px solid #fff3;border-radius:18px}dialog::backdrop{background:#000c}
+#pano{height:55dvh;touch-action:none;margin:10px 0;position:relative}
+#note{position:fixed;z-index:4;left:16px;right:16px;top:80px;font-size:13px;color:#E8E8E8;pointer-events:none}
+.ch:before{content:"";position:absolute;z-index:-1;left:0;width:min(60rem,100%);height:80%;background:radial-gradient(closest-side,#000b,#0000)}.ch{position:relative;z-index:0}
+#journey{position:fixed;z-index:4;right:10px;top:50%;translate:0 -50%;display:grid;gap:6px}#journey button{font-size:12px}#journey [aria-current]{background:var(--r);border-color:#fff}
+#gz{position:fixed;z-index:4;right:10px;bottom:max(70px,env(safe-area-inset-bottom));display:grid;gap:6px}
+@media(max-width:700px){#journey{top:auto;translate:none;left:10px;right:10px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 104px);display:flex;overflow-x:auto}#gz{bottom:180px}}
+:root{--h:calc(64px + env(safe-area-inset-top))}
+header{height:var(--h);flex-wrap:nowrap;background:#0a0a0ad0}header b{font-size:12px;white-space:nowrap}header b:before{content:"◆ ";color:var(--r2)}
+header nav{display:flex;margin-right:auto}header nav button{border:0;background:none;color:inherit;padding:0 8px}header .btn,header>button{border-color:#8885;padding:0 12px;white-space:nowrap}
+header.is-light{background:#ffffffd1;color:#171717;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid #00000014}header.is-light .btn,header.is-light>button{background:none;color:#171717}
+@media(max-width:1000px){header nav{display:none}header b{white-space:normal;max-width:150px;line-height:1.2}}
+#story{height:600vh}.ch{position:fixed;inset:0;min-height:0;padding:calc(var(--h) + 16px) max(5vw,20px) 110px;opacity:0;visibility:hidden;transform:translateY(18px);transition:.6s}
+.ch.on{opacity:1;visibility:visible;transform:none}.touring .ch{visibility:hidden}.ch:before{z-index:-1}#ch4{justify-content:flex-end}
+.ch h1{font-size:clamp(2.8rem,6.5vw,5.8rem)}.ch h2{font-size:clamp(2rem,4vw,3.8rem)}
+@media(max-width:700px){.ch{justify-content:flex-end;font-size:14px}.ch button,.ch .btn{margin-top:8px}}
+#journey{right:8px;top:50%;bottom:auto;left:auto;translate:0 -50%;display:grid;gap:0;justify-items:end}#journey button{border:0;background:none;padding:0 6px;gap:8px}#journey span{display:none;text-shadow:0 1px 6px #000}#journey button:hover span,#journey [aria-current] span{display:inline}#journey [aria-current]{background:none}#journey button:after{content:"";width:7px;height:7px;border-radius:50%;background:#fff8}#journey [aria-current]:after{background:var(--r2)}
+@media(max-width:700px){#journey span{display:none!important}}
+.off{visibility:hidden!important}.alt:after{border-radius:0!important;rotate:45deg;background:#d8cbb0!important;box-shadow:0 0 0 3px #0008!important}
+#badge{position:fixed;z-index:4;left:12px;top:calc(var(--h) + 8px);font-size:11px;background:#141414dd;padding:6px 10px;border-radius:20px;max-width:calc(100% - 24px)}
+.pill{display:flex;align-items:center;gap:10px;background:#141414e6;border-radius:40px;padding:4px 14px 4px 4px;transition:.4s}.pill progress{width:80px;height:3px;accent-color:var(--r2)}
+.ed .pill,.ed #journey,.ed #gz,.ed #badge,.ed .maplibregl-ctrl-attrib{opacity:0;visibility:hidden;transition:.4s}
+#ed{background:linear-gradient(#0a0a0a00,#0a0a0a 30px,#fff 220px);padding:260px max(5vw,20px) calc(96px + env(safe-area-inset-bottom))}#ed section{max-width:1180px;margin:0 auto 96px}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:48px}.half{display:grid;grid-template-columns:1fr 1fr;gap:48px}.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}.kpi div{border-top:1px solid #1713;padding-top:12px}.kpi b{display:block;font:500 clamp(1.5rem,3vw,2.6rem) 'Playfair Display',serif}
+@media(max-width:760px){.two,.half{grid-template-columns:1fr;gap:20px}.kpi{grid-template-columns:1fr 1fr}}
+.tav{aspect-ratio:4/3;border-radius:6px;display:flex;align-items:flex-end;padding:14px;margin-bottom:14px;color:#E8E8E8;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120' fill='none' stroke='%23ffffff' stroke-opacity='.09'%3E%3Cpath d='M0 30Q40 0 80 30T160 30M0 60Q40 30 80 60T160 60M0 90Q40 60 80 90T160 90'/%3E%3C/svg%3E"),linear-gradient(140deg,#2b2a28,#0f0f10)}
+#ch4>*{max-width:min(26rem,100%)}#ch4 h2{font-size:clamp(1.7rem,3vw,2.6rem)}
+@media(max-width:700px){#gz{top:calc(var(--h) + 70px);bottom:auto}}
+@media(max-width:700px){.maplibregl-ctrl-bottom-right{bottom:72px}}
+.ch.on{will-change:opacity,transform}#globe{transition:opacity .35s}#globe.gone{opacity:0;pointer-events:none}
+#ed section:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 900px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.is-light{background:#fff}}
+@media(max-width:700px){body .maplibregl-ctrl-bottom-right{bottom:72px}}
+
+
+/* === Liquid Glass Navigation & Cultural Guide Layer (Unified Palette) === */
+:root {
+  --r: #9E1B1B;
+  --r2: #C52B2B;
+  --k: #0A0A0A;
+  --lg-bg: rgba(16, 16, 19, 0.58);
+  --lg-border: rgba(255, 255, 255, 0.16);
+  --lg-highlight: rgba(255, 255, 255, 0.24);
+  --ink: #F5F4F0;
+  --ink-dim: rgba(245, 244, 240, 0.74);
+}
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+#map, #volo { transform: translateZ(0); will-change: transform; }
+
+/* Hide legacy right-side dots in favor of bottom liquid pill dock */
+#journey { display: none !important; }
+
+/* Compact header: keep title + IT/EN toggle + Menu trigger */
+.lg-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  margin-right: 6px;
+}
+.lg-lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font: 600 11px/1 Inter, sans-serif;
+  padding: 6px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lg-lang-switch button[aria-pressed="true"] {
+  background: var(--r);
+  color: #fff;
+}
+.lg-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Floating bottom Liquid Glass dock with sliding pill indicator */
+.lg-dock-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 65;
+  max-width: calc(100vw - 24px);
+}
+.lg-dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--lg-bg);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-highlight), 0 14px 36px rgba(0,0,0,0.45);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lg-dock::-webkit-scrollbar { display: none; }
+.lg-pill-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: 72px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(197,43,43,0.92), rgba(158,27,27,0.92));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.lg-dock button {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 12px/1 Inter, sans-serif;
+  padding: 9px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lg-dock button[aria-current="true"] { color: #fff; font-weight: 600; }
+
+/* Subtle audio trigger & drawer */
+.lg-audio-trigger {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 64;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font: 500 12px/1 Inter, sans-serif;
+  color: #fff;
+  background: var(--lg-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--lg-border);
+  cursor: pointer;
+}
+.pill { display: none; }
+.lg-audio-sheet {
+  position: fixed;
+  right: 16px;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px);
+  z-index: 70;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(18,18,22,0.92);
+  backdrop-filter: blur(22px);
+  border: 1px solid var(--lg-border);
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+}
+.lg-audio-sheet[hidden] { display: none; }
+.lg-transcript {
+  margin-top: 10px;
+  max-height: 120px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 8px;
+}
+
+/* Liquid Glass Drawer Menu */
+.lg-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0,0,0,0.58);
+  backdrop-filter: blur(6px);
+}
+.lg-drawer-backdrop[hidden] { display: none; }
+.lg-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  width: min(400px, 92vw);
+  padding: 24px 20px;
+  overflow-y: auto;
+  background: rgba(16,16,20,0.88);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-left: 1px solid var(--lg-border);
+  color: var(--ink);
+  box-shadow: -20px 0 60px rgba(0,0,0,0.6);
+}
+.lg-drawer[hidden] { display: none; }
+.lg-drawer h3 { margin: 18px 0 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--r2); font-family: Inter, sans-serif; }
+.lg-drawer-links { display: grid; gap: 6px; }
+.lg-drawer-links a, .lg-drawer-links button {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; text-align: left; text-decoration: none;
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  color: var(--ink); font: 400 13px/1.3 Inter, sans-serif; cursor: pointer;
+}
+.lg-drawer-links a:hover, .lg-drawer-links button:hover { background: rgba(255,255,255,0.1); }
+
+/* Cultural Guide Sections (Practical Info, Stops Search/Cards, Footer) */
+.cg-band {
+  background: #101013;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 64px);
+  color: var(--ink);
+}
+.cg-inner { max-width: 1080px; margin: 0 auto; }
+.cg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+.cg-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 20px;
+}
+.cg-card h4 { margin: 0 0 6px; font-size: 16px; font-family: 'Playfair Display', serif; }
+.cg-card p { margin: 0 0 12px; font-size: 14px; color: var(--ink-dim); }
+.cg-search {
+  width: 100%; max-width: 420px;
+  padding: 11px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+  color: #fff; font: 400 14px/1.2 Inter, sans-serif;
+}
+.cg-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--ink-dim); margin-bottom: 10px; }
+.cg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cg-mini-btn {
+  padding: 7px 12px; border-radius: 999px; font-size: 12px; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #fff; cursor: pointer;
+}
+.cg-footer {
+  background: #08080A;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 44px clamp(20px, 5vw, 64px) 96px;
+  color: var(--ink-dim);
+  font-size: 13px;
+}
+.cg-footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+
+/* Reduced transparency & reduced motion fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .lg-dock, .lg-drawer, .lg-audio-sheet { background: #141418; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lg-pill-indicator { transition: none; }
+}
+
+</style>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="apple.css"><style>#map{position:fixed;inset:0;height:100dvh;background:#000}#map.locked{pointer-events:none}#map .cesium-viewer-bottom{bottom:70px}body.explore3d #ch4>:not(div){visibility:hidden}</style>
+<style>#volo{width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:13/10),(min-aspect-ratio:21/10){#volo{object-fit:contain;object-position:center 32%}}#gates{display:flex;flex-wrap:wrap}</style>
+</head><body>
+<div id="map" aria-hidden="true"><video id="volo" muted playsinline preload="auto" poster="poster.jpg"></video></div>
+
+<header><b>BERGAMO FORTEZZA DIGITALE APERTA</b><nav><button onclick="go(0)">Serenissima</button>·<button onclick="go(2)">Stato da Terra</button>·<button onclick="go(3)">Bergamo</button></nav><span id="ind" hidden></span><button id="bTour" aria-label="Sorvolo 3D" title="Sorvolo 3D">▷ 3D</button><a class="btn" href="itinerario.html">16 tappe</a><button onclick="open360('Bergamo')">360°</button><button onclick="settings()" aria-label="Impostazioni">⚙</button></header>
+<div id="sub"><strong id="subT" aria-live="polite">Serenissima</strong><button onclick="go(3)">Bergamo</button><a class="btn red" href="itinerario.html">16 tappe</a></div>
+<div id="note" role="status"></div>
+<nav id="journey" aria-label="Il viaggio"></nav><main id="story">
+<div class="ch on" data-t="La Serenissima. Un impero tra terra e mare."><p class="ch-eyebrow">La Repubblica di Venezia</p><h1>La Serenissima.</h1><h3>Dalla laguna alle Mura di Bergamo.</h3><p><i>Un impero tra terra e mare.</i></p><p>«Per secoli, la Repubblica di Venezia costruì una rete di domini, porti, città fortificate e territori strategici, collegando il Mediterraneo orientale alla pianura padana.»</p><p>Scorri per esplorare ↓</p></div>
+<div class="ch" data-t="Due domini. Un'unica potenza."><h2>Due domini. Un’unica potenza.</h2><p>La Repubblica organizzò la propria presenza attraverso il dominio marittimo, proiettato verso le rotte dell’Adriatico e del Mediterraneo, e il dominio terrestre, fondamentale per la sicurezza di collegamenti, città e territori.</p><div><button onclick="look([15.8,43.3],5.8)">Esplora lo Stato da Mar</button><button onclick="go(2)">Esplora lo Stato da Terra</button></div></div>
+<div class="ch" data-t="A occidente, Bergamo."><h2>A occidente, Bergamo.</h2><p>Nel sistema territoriale veneziano, Bergamo rappresentava un importante nodo strategico occidentale: posizione e fortificazioni contribuirono alla difesa e al controllo del territorio.</p><p><small>Le linee sulla mappa sono collegamenti narrativi, non strade o rotte storiche.</small></p><button onclick="go(3)">Scopri le fortificazioni di Bergamo</button></div>
+<div class="ch" id="ch4" data-t="Bergamo. La fortezza occidentale."><h2>Bergamo. La fortezza occidentale.</h2><p>Un sistema difensivo monumentale, costruito per proteggere la città e il territorio veneziano.</p><div><a class="btn red" href="itinerario.html">ESPLORA LE 16 TAPPE</a><a class="btn" href="esplora.html">Esplora in 3D</a><div id="gates"></div></div></div>
+</main>
+<div id="ed">
+<section data-t="Le Mura Veneziane"><span class="eyebrow">Patrimonio UNESCO</span><div class="two"><h2>Le Mura Veneziane di Bergamo.</h2><div><p>Costruite dalla Repubblica di Venezia tra il 1561 e il 1588, circondano Città Alta con quattro porte: Sant’Agostino, San Giacomo, Sant’Alessandro e San Lorenzo (poi Garibaldi).</p><p>Dal 2017 fanno parte del sito UNESCO seriale transnazionale delle opere di difesa veneziane tra XVI e XVII secolo.</p><p><a href="https://whc.unesco.org/en/list/1533">Scheda UNESCO</a> · <a href="https://lombardiabeniculturali.it/architetture/schede-complete/RL560-00126">Lombardia Beni Culturali</a></p></div></div>
+<div class="kpi"><div><b>1561–1588</b>cantiere</div><div><b>circa 6 km</b>perimetro</div><div><b>4</b>porte</div><div><b>2017</b>UNESCO</div></div></section>
+<section class="half" data-t="Ponte e itinerario"><div><h2>Il ponte levatoio.</h2><p>Meccanica e Informatica: demo per Porta Sant’Agostino, senza ricostruzione del meccanismo storico.</p><a class="btn red" href="ponte.html">Apri la demo 3D</a></div><div><h2>Scopri Bergamo.</h2><p>16 tappe in preparazione, con le schede I Baluardi e Le Cortine.</p><a class="btn red" href="itinerario.html">ESPLORA LE 16 TAPPE</a></div></section>
+<section class="dark" data-t="Archivio Sferico"><span class="eyebrow">Archivio Sferico</span><h2>Bergamo, Peschiera, Palmanova.</h2><div class="arrows"><button data-scroll="-1" aria-label="Scheda precedente">‹</button><button data-scroll="1" aria-label="Scheda successiva">›</button></div><div class="cols" id="arch"></div></section>
+<section data-t="Fonti e crediti"><h2>Fonti e crediti</h2><p><a href="https://fondoambiente.it/luoghi/le-mura-venete-di-bergamo">FAI, Le Mura venete di Bergamo</a>. Volo: Google Earth Studio; immagini © Google e rispettivi fornitori indicati nel video.</p><p>Bibliografia e archivi fotografici: in preparazione.</p></section>
+</div>
+<div id="badge" class="off"></div>
+<aside id="card" hidden aria-label="Scheda città"></aside>
+<div class="pill"><button id="aPlay" aria-label="Riproduci introduzione">▶</button><span>Introduzione<br><small>Audio demo · In preparazione</small></span><progress id="aT" max="25" value="0"></progress></div>
+<div id="tour" hidden><p id="cap" aria-live="polite"></p><button id="tP">Pausa</button> <button onclick="stopTour()">Interrompi</button></div>
+<dialog id="d360" aria-label="Archivio sferico"><button onclick="d360.close()">Chiudi</button> <select id="sc" aria-label="Città"><option>Bergamo</option><option>Peschiera del Garda</option><option>Palmanova</option></select> <select id="sp" aria-label="Panorama"></select><div id="pano" tabindex="0"></div><p id="pm"></p><label class="btn">Carica foto Insta360 X3 <input id="up" type="file" accept="image/*"></label> <button id="rot">Rotazione</button> <button onclick="lon=lat=0;cam.fov=75;cam.updateProjectionMatrix()">Ripristina</button></dialog>
+<dialog id="ds"><h3>Impostazioni e stato</h3><p><button onclick="style(-.55,.7)">Cinema Dark</button> <button onclick="style(0,1)">Satellite Naturale</button></p><pre id="diag" style="white-space:pre-wrap"></pre><button onclick="ds.close()">Chiudi</button></dialog>
+<script defer src="home.js"></script>
+<script defer src="ui.js"></script>
+
+<script>
+(function(){
+  const LANG_KEY = 'bfda_lang';
+  const I18N = {
+    it: {
+      menu: 'Menu',
+      audioBtn: 'Audio guida',
+      practicalTitle: 'Info pratiche per la visita',
+      practicalSub: 'Come arrivare, tempi medi, accessibilità e indicazioni esterne su Google Maps.',
+      stopsTitle: 'Le 16 tappe · Ricerca rapida e schede',
+      searchPh: 'Cerca tappa, porta o baluardo (es. Sant’Agostino, San Giacomo)...',
+      topBtn: 'Torna in cima ↑',
+      copied: 'Link della tappa copiato.'
+    },
+    en: {
+      menu: 'Menu',
+      audioBtn: 'Audio guide',
+      practicalTitle: 'Visitor practical info',
+      practicalSub: 'How to reach, average duration, accessibility and external Google Maps directions.',
+      stopsTitle: 'The 16 stops · Quick search & cards',
+      searchPh: 'Search stop, gate or bastion (e.g. Sant’Agostino, San Giacomo)...',
+      topBtn: 'Back to top ↑',
+      copied: 'Stop link copied.'
+    }
+  };
+  const STOPS = [
+    {n:1, name:'Porta Sant’Agostino', time:'15 min', area:'Est', coords:'45.70417,9.672072', desc:'Accesso monumentale da est e Museo delle Mura.'},
+    {n:2, name:'Baluardo di San Michele', time:'10 min', area:'Est', coords:'45.7056,9.6712', desc:'Vista panoramica verso la pianura e la città bassa.'},
+    {n:3, name:'Cortina di San Michele', time:'10 min', area:'Nord-Est', coords:'45.7064,9.6695', desc:'Tratto rettilineo con camminamento alberato.'},
+    {n:4, name:'Baluardo di Santa Grata', time:'10 min', area:'Nord', coords:'45.7069,9.6665', desc:'Affaccio sui colli e sul sistema difensivo settentrionale.'},
+    {n:5, name:'Porta San Lorenzo (Garibaldi)', time:'15 min', area:'Nord', coords:'45.706622,9.662822', desc:'Collegamento storico verso la Valle Brembana.'},
+    {n:6, name:'Baluardo di San Lorenzo', time:'10 min', area:'Nord-Ovest', coords:'45.7069,9.6602', desc:'Punto di osservazione sul versante occidentale.'},
+    {n:7, name:'Porta Sant’Alessandro', time:'15 min', area:'Ovest', coords:'45.706489,9.657842', desc:'Ingresso occidentale verso San Vigilio.'},
+    {n:8, name:'Baluardo di Sant’Alessandro', time:'10 min', area:'Ovest', coords:'45.7054,9.6568', desc:'Spalto panoramico con visuale ampia.'},
+    {n:9, name:'Cortina di San Giacomo', time:'15 min', area:'Sud-Ovest', coords:'45.7034,9.6584', desc:'Passeggiata sulle mura con scorci urbani.'},
+    {n:10, name:'Baluardo di San Giacomo', time:'15 min', area:'Sud', coords:'45.7016,9.6612', desc:'Terrazza scenografica su Bergamo Bassa.'},
+    {n:11, name:'Porta San Giacomo', time:'20 min', area:'Sud', coords:'45.701208,9.662958', desc:'Porta in marmo rosa di Zandobbio e cannoniera.'},
+    {n:12, name:'Cortina della Fara', time:'10 min', area:'Sud-Est', coords:'45.7018,9.6664', desc:'Tratto centrale tra San Giacomo e la Boccola.'},
+    {n:13, name:'Baluardo della Boccola', time:'10 min', area:'Sud-Est', coords:'45.7023,9.6689', desc:'Affaccio sul parco e sulle valli.'},
+    {n:14, name:'Cortina di San Giorgio', time:'10 min', area:'Est', coords:'45.7031,9.6708', desc:'Raccordo verso l’area orientale.'},
+    {n:15, name:'Cannoniere e casematte', time:'15 min', area:'Cinta', coords:'45.7042,9.6718', desc:'Architettura militare veneziana del XVI secolo.'},
+    {n:16, name:'Anello UNESCO 2017–2027', time:'25 min', area:'Panoramica', coords:'45.704,9.6626', desc:'Sintesi del circuito veneto tra Bergamo, Peschiera e Palmanova.'}
+  ];
+
+  const header = document.querySelector('header');
+  if (header && !document.getElementById('lgHeaderControls')) {
+    const wrap = document.createElement('div');
+    wrap.id = 'lgHeaderControls';
+    wrap.style.display = 'flex';
+    wrap.style.alignItems = 'center';
+    wrap.innerHTML = `
+      <div class="lg-lang-switch" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="lg-menu-btn" id="lgOpenDrawer" aria-expanded="false" aria-controls="lgDrawer">☰ <span data-i18n="menu">Menu</span></button>
+    `;
+    header.appendChild(wrap);
+  }
+
+  // Dock + Pill Indicator
+  const sections = Array.from(document.querySelectorAll('#ed > section[data-t]'));
+  const dockWrap = document.createElement('div');
+  dockWrap.className = 'lg-dock-wrap';
+  const dock = document.createElement('nav');
+  dock.className = 'lg-dock';
+  dock.setAttribute('aria-label', 'Navigazione capitoli');
+  const indicator = document.createElement('div');
+  indicator.className = 'lg-pill-indicator';
+  dock.appendChild(indicator);
+
+  const dockButtons = sections.slice(0, 5).map((sec, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = sec.dataset.t;
+    btn.addEventListener('click', () => sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+    dock.appendChild(btn);
+    return { btn, sec, idx };
+  });
+  dockWrap.appendChild(dock);
+  document.body.appendChild(dockWrap);
+
+  function moveIndicator(activeBtn) {
+    if (!activeBtn) return;
+    indicator.style.width = activeBtn.offsetWidth + 'px';
+    indicator.style.transform = `translateX(${activeBtn.offsetLeft - 5}px)`;
+    dockButtons.forEach(x => x.btn.setAttribute('aria-current', x.btn === activeBtn ? 'true' : 'false'));
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const hit = dockButtons.find(x => x.sec === e.target);
+        if (hit) moveIndicator(hit.btn);
+      }
+    });
+  }, { rootMargin: '-35% 0px -45% 0px' });
+  dockButtons.forEach(x => io.observe(x.sec));
+  setTimeout(() => dockButtons[0] && moveIndicator(dockButtons[0].btn), 120);
+
+  // Audio Guide mini-trigger & sheet with transcript
+  const audioBtn = document.createElement('button');
+  audioBtn.type = 'button';
+  audioBtn.className = 'lg-audio-trigger';
+  audioBtn.id = 'lgAudioToggle';
+  audioBtn.setAttribute('aria-expanded', 'false');
+  audioBtn.innerHTML = '🎧 <span data-i18n="audioBtn">Audio guida</span>';
+  document.body.appendChild(audioBtn);
+
+  const audioSheet = document.createElement('div');
+  audioSheet.className = 'lg-audio-sheet';
+  audioSheet.id = 'lgAudioSheet';
+  audioSheet.hidden = true;
+  audioSheet.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <strong style="font-size:13px;">Audio guida · Bergamo Fortezza</strong>
+      <button type="button" class="cg-mini-btn" id="lgAudioClose">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;align-items:center;">
+      <button type="button" class="cg-mini-btn" id="lgSpeakBtn">▶ Ascolta</button>
+      <button type="button" class="cg-mini-btn" id="lgStopBtn">■ Stop</button>
+    </div>
+    <div class="lg-transcript" id="lgTranscript">
+      Trascrizione: Le Mura Venete di Bergamo (1561–1588) collegano la città alta alla pianura e fanno parte del sito seriale UNESCO «Opere di difesa veneziane tra XVI e XVII secolo».
+    </div>
+  `;
+  document.body.appendChild(audioSheet);
+
+  audioBtn.addEventListener('click', () => {
+    const open = audioSheet.hidden;
+    audioSheet.hidden = !open;
+    audioBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.getElementById('lgAudioClose').addEventListener('click', () => {
+    audioSheet.hidden = true;
+    audioBtn.setAttribute('aria-expanded', 'false');
+  });
+  document.getElementById('lgSpeakBtn').addEventListener('click', () => {
+    if ('speechSynthesis' in window) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(document.getElementById('lgTranscript').textContent.trim());
+      u.lang = (localStorage.getItem(LANG_KEY) || 'it') === 'en' ? 'en-US' : 'it-IT';
+      speechSynthesis.speak(u);
+    }
+  });
+  document.getElementById('lgStopBtn').addEventListener('click', () => {
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  });
+
+  // Liquid Glass Drawer Menu
+  const backdrop = document.createElement('div');
+  backdrop.className = 'lg-drawer-backdrop';
+  backdrop.hidden = true;
+  const drawer = document.createElement('aside');
+  drawer.className = 'lg-drawer';
+  drawer.id = 'lgDrawer';
+  drawer.hidden = true;
+  drawer.setAttribute('aria-label', 'Menu principale');
+  drawer.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-family:'Playfair Display',serif;font-size:18px;">Bergamo Fortezza</strong>
+      <button type="button" class="cg-mini-btn" id="lgCloseDrawer">Chiudi</button>
+    </div>
+    <h3>Capitoli e sezioni</h3>
+    <div class="lg-drawer-links" id="lgDrawerChapters"></div>
+    <h3>Pagine e strumenti</h3>
+    <div class="lg-drawer-links">
+      <a href="guida-unesco.html">Guida UNESCO completa (pagina dedicata) ↗</a>
+      <a href="itinerario.html">Elenco 16 tappe ↗</a>
+      <a href="ponte.html">Demo 3D Ponte Levatoio ↗</a>
+      <button type="button" id="lgOpen360">Tour 360° (Archivio sferico)</button>
+      <button type="button" id="lgOpenAudioFromMenu">Audio guida &amp; trascrizione</button>
+      <a href="#info-pratiche">Info pratiche per la visita</a>
+      <a href="#crediti-footer">Crediti, fonti e privacy</a>
+    </div>
+    <h3>Porte di Bergamo (Google Maps)</h3>
+    <div class="lg-drawer-links">
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.70417,9.672072&travelmode=walking">Porta Sant’Agostino ↗</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.701208,9.662958&travelmode=walking">Porta San Giacomo ↗</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.706622,9.662822&travelmode=walking">Porta San Lorenzo ↗</a>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.706489,9.657842&travelmode=walking">Porta Sant’Alessandro ↗</a>
+    </div>
+    <h3>Accessibilità &amp; Stato</h3>
+    <div class="lg-drawer-links">
+      <button type="button" id="lgOpenSettings">Impostazioni mappa e diagnostica</button>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
+
+  const chBox = drawer.querySelector('#lgDrawerChapters');
+  sections.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<span>${s.dataset.t}</span><span>→</span>`;
+    b.addEventListener('click', () => {
+      closeDrawer();
+      s.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    chBox.appendChild(b);
+  });
+
+  function openDrawer() { drawer.hidden = false; backdrop.hidden = false; document.getElementById('lgOpenDrawer')?.setAttribute('aria-expanded','true'); }
+  function closeDrawer() { drawer.hidden = true; backdrop.hidden = true; document.getElementById('lgOpenDrawer')?.setAttribute('aria-expanded','false'); }
+  document.getElementById('lgOpenDrawer')?.addEventListener('click', openDrawer);
+  document.getElementById('lgCloseDrawer').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.getElementById('lgOpen360').addEventListener('click', () => { closeDrawer(); document.getElementById('d360')?.showModal?.(); });
+  document.getElementById('lgOpenAudioFromMenu').addEventListener('click', () => { closeDrawer(); audioSheet.hidden = false; });
+  document.getElementById('lgOpenSettings').addEventListener('click', () => { closeDrawer(); document.getElementById('ds')?.showModal?.(); });
+
+  // Inject Practical Info + 16 Stops Search/Cards + Institutional Footer before closing #ed / body
+  const ed = document.getElementById('ed');
+  if (ed && !document.getElementById('info-pratiche')) {
+    const infoSec = document.createElement('section');
+    infoSec.id = 'info-pratiche';
+    infoSec.className = 'cg-band';
+    infoSec.setAttribute('data-t', 'Info pratiche');
+    infoSec.innerHTML = `
+      <div class="cg-inner">
+        <span class="eyebrow">Visita culturale</span>
+        <h2 data-i18n="practicalTitle">Info pratiche per la visita</h2>
+        <p style="color:var(--ink-dim);max-width:60ch;" data-i18n="practicalSub">Come arrivare, tempi medi, accessibilità e indicazioni esterne su Google Maps.</p>
+        <div class="cg-grid">
+          <div class="cg-card">
+            <h4>Come arrivare</h4>
+            <p>Dalla stazione FS di Bergamo: autobus ATB linea 1 verso Città Alta o salita a piedi verso Porta Sant’Agostino.</p>
+            <a class="cg-mini-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=45.70417,9.672072&travelmode=walking">Indicazioni Maps ↗</a>
+          </div>
+          <div class="cg-card">
+            <h4>Percorsi e tempi medi</h4>
+            <p>Anello essenziale: 90–120 min. Circuito completo delle 16 tappe: 3–4 ore con soste panoramiche.</p>
+            <a class="cg-mini-btn" href="guida-unesco.html">Apri guida giornaliera</a>
+          </div>
+          <div class="cg-card">
+            <h4>Accessibilità e accesso</h4>
+            <p>Camminamenti pedonali sempre accessibili; tratti in acciottolato o pendenza su alcune rampe. Verifica eventuali cantieri in loco.</p>
+          </div>
+        </div>
+      </div>
+    `;
+    const stopsSec = document.createElement('section');
+    stopsSec.id = 'tappe-rapide';
+    stopsSec.className = 'cg-band';
+    stopsSec.setAttribute('data-t', '16 Tappe');
+    stopsSec.innerHTML = `
+      <div class="cg-inner">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <span class="eyebrow">Atlante locale</span>
+            <h2 data-i18n="stopsTitle">Le 16 tappe · Ricerca rapida e schede</h2>
+          </div>
+          <input type="search" class="cg-search" id="cgStopSearch" placeholder="Cerca tappa, porta o baluardo...">
+        </div>
+        <div class="cg-grid" id="cgStopsGrid"></div>
+      </div>
+    `;
+    ed.appendChild(infoSec);
+    ed.appendChild(stopsSec);
+
+    const grid = stopsSec.querySelector('#cgStopsGrid');
+    const search = stopsSec.querySelector('#cgStopSearch');
+    function renderStops(q='') {
+      const nq = q.trim().toLowerCase();
+      const list = STOPS.filter(s => !nq || s.name.toLowerCase().includes(nq) || s.area.toLowerCase().includes(nq) || s.desc.toLowerCase().includes(nq));
+      grid.innerHTML = list.map(s => `
+        <article class="cg-card">
+          <div class="cg-meta"><span>#${s.n}</span><span>• ${s.time}</span><span>• ${s.area}</span><span>• ${s.coords}</span></div>
+          <h4>${s.name}</h4>
+          <p>${s.desc}</p>
+          <div class="cg-actions">
+            <a class="cg-mini-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.coords)}&travelmode=walking">Maps ↗</a>
+            <button type="button" class="cg-mini-btn" data-share="${s.n}">Condividi</button>
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('[data-share]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const url = `${location.origin}${location.pathname}#tappa-${btn.dataset.share}`;
+          try { await navigator.clipboard.writeText(url); } catch(e){}
+          btn.textContent = 'Copiato ✓';
+          setTimeout(() => btn.textContent = 'Condividi', 1400);
+        });
+      });
+    }
+    renderStops();
+    search.addEventListener('input', () => renderStops(search.value));
+  }
+
+  if (!document.getElementById('crediti-footer')) {
+    const footer = document.createElement('footer');
+    footer.id = 'crediti-footer';
+    footer.className = 'cg-footer';
+    footer.innerHTML = `
+      <div class="cg-inner">
+        <div class="cg-footer-top">
+          <div>
+            <strong style="color:#fff;font-family:'Playfair Display',serif;font-size:18px;">Bergamo Fortezza Digitale Aperta</strong>
+            <div>Progetto culturale e didattico · Mura Venete UNESCO (2017–2027). Attribuzione: Google Earth Studio; immagini © Google e rispettivi fornitori.</div>
+          </div>
+          <button type="button" class="cg-mini-btn" id="lgBackTop" data-i18n="topBtn">Torna in cima ↑</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;">
+          <a href="guida-unesco.html" style="color:var(--ink);">Guida UNESCO</a>
+          <a href="itinerario.html" style="color:var(--ink);">16 Tappe</a>
+          <a href="ponte.html" style="color:var(--ink);">Ponte 3D</a>
+          <a href="https://fondoambiente.it/luoghi/le-mura-venete-di-bergamo" target="_blank" rel="noopener" style="color:var(--ink);">Fonti storiche (FAI) ↗</a>
+          <span>Contatti &amp; Privacy: progetto open/didattico senza tracciamento pubblicitario.</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(footer);
+    footer.querySelector('#lgBackTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  }
+
+  // Language switcher IT / EN
+  function applyLang(lang) {
+    const t = I18N[lang] || I18N.it;
+    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lg-lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+    const search = document.getElementById('cgStopSearch');
+    if (search) search.placeholder = t.searchPh;
+  }
+  document.querySelectorAll('.lg-lang-switch button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  applyLang(localStorage.getItem(LANG_KEY) || 'it');
+})();
+</script>
+
+</body></html>
